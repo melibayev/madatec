@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Madatec Solution — студия технологий и дизайна в Ташкенте. Бренд, веб, моушн, 3D." />
+<title>Madatec Solution — Студия технологий и дизайна</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@200;300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   MADATEC SOLUTION — refined tactile · kinetic type · WebGL
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0a0907;          /* warm near-black */
+  --ink-2:#11100c;
+  --surface:#16140f;
+  --ash:#1f1d18;
+  --fog:#2a2722;
+  --bone:#f5efe4;         /* warm cream */
+  --paper:#ebe4d4;
+  --muted:rgba(245,239,228,0.55);
+  --muted-2:rgba(245,239,228,0.35);
+  --hairline:rgba(245,239,228,0.13);
+  --hairline-2:rgba(245,239,228,0.22);
+  --blood:#ff2e2e;
+  --blood-soft:rgba(255,46,46,0.5);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior:auto}
+html,body{background:var(--ink);color:var(--bone);overflow-x:hidden;cursor:none}
+body{font-family:'Manrope',system-ui,sans-serif;font-weight:300;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:none}
+
+/* ── Type families ── */
+.f-display{font-family:'Bebas Neue',sans-serif;letter-spacing:-0.005em;font-weight:400}
+.f-serif{font-family:'Instrument Serif',serif;font-weight:400}
+.f-serif-i{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic}
+.f-mono{font-family:'JetBrains Mono',monospace;letter-spacing:-0.01em}
+.f-body{font-family:'Manrope',sans-serif}
+
+/* ── Loader ── */
+.loader{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.loader-mask{position:absolute;top:0;left:0;width:100%;height:100%;background:var(--ink);transform-origin:top}
+.loader-mark{position:relative;z-index:2;text-align:center}
+.loader-mark .lm-line{display:block;font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,12vw,180px);line-height:0.85;overflow:hidden;letter-spacing:-0.01em}
+.loader-mark .lm-line span{display:inline-block;transform:translateY(110%)}
+.loader-mark .lm-sub{margin-top:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.3em;color:var(--muted);opacity:0}
+.loader-mark .lm-bar{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);width:0;height:2px;background:var(--blood)}
+
+/* ── Grain overlay (perf-tuned: static, no animation, no oversize) ── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");background-size:140px 140px;background-repeat:repeat;contain:strict}
+
+/* ── Custom cursor ── */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:10000;border-radius:9999px;will-change:transform;transform:translate3d(-100px,-100px,0)}
+.cursor-dot{width:6px;height:6px;background:var(--blood)}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--bone);transition:width 0.32s cubic-bezier(0.22,1,0.36,1),height 0.32s cubic-bezier(0.22,1,0.36,1),border-color 0.3s,background 0.3s,opacity 0.25s}
+.cursor-ring.hover{width:90px;height:90px;border-color:var(--blood);background:rgba(255,46,46,0.05)}
+.cursor-ring.text{width:3px;height:32px;border:none;background:var(--bone);border-radius:1px}
+.cursor-ring.drag{width:64px;height:64px;border-color:var(--blood);background:rgba(255,46,46,0.12)}
+@media(max-width:768px),(hover:none){html,body,button{cursor:auto}.cursor-dot,.cursor-ring{display:none}}
+
+/* ── Layout ── */
+.wrap{padding:0 28px;max-width:1600px;margin:0 auto}
+@media(min-width:768px){.wrap{padding:0 48px}}
+@media(min-width:1280px){.wrap{padding:0 72px}}
+
+.section{position:relative;padding:120px 0;border-top:1px solid var(--hairline)}
+@media(min-width:768px){.section{padding:160px 0}}
+
+.label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.label-strong{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--bone)}
+.num-marker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blood);letter-spacing:0.18em;text-transform:uppercase}
+
+.section-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:80px}
+.section-head .head-meta{grid-column:1 / -1}
+.section-head .head-title{grid-column:1 / -1}
+@media(min-width:1024px){
+  .section-head .head-meta{grid-column:1 / span 3}
+  .section-head .head-title{grid-column:4 / -1}
+}
+
+.head-title{font-family:'Bebas Neue',sans-serif;line-height:0.88;letter-spacing:-0.005em;font-size:clamp(56px,9vw,160px)}
+.head-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
+
+/* ── Reveal helpers ── */
+.line-mask{display:block;overflow:hidden;line-height:1;padding-bottom:0.05em}
+.line-mask > .line-inner{display:block;transform:translateY(110%);will-change:transform}
+.fade-up{opacity:0;transform:translateY(40px);transition:opacity 0.9s ease, transform 0.9s ease}
+.fade-in{opacity:0;transition:opacity 0.9s ease}
+.scale-in{opacity:0;transform:scale(0.94);transform-origin:center}
+
+/* CSS-only fallback: if GSAP doesn't load, show content after 3s */
+.no-js-reveal .fade-up,
+.no-js-reveal .fade-in,
+.no-js-reveal .head-title,
+.no-js-reveal .head-meta,
+.no-js-reveal .stat,
+.no-js-reveal .svc,
+.no-js-reveal .proc-step,
+.no-js-reveal .work-row,
+.no-js-reveal .quote-text,
+.no-js-reveal .quote-mark,
+.no-js-reveal .quote-author,
+.no-js-reveal .faq-item,
+.no-js-reveal .cta-title,
+.no-js-reveal .cta-grid > * {opacity:1 !important;transform:none !important}
+.no-js-reveal .hero-title .word-inner {transform:translateY(0) !important}
+.no-js-reveal .hero-em,
+.no-js-reveal .hero-eyebrow,
+.no-js-reveal .hero-text,
+.no-js-reveal .hero-cta-row,
+.no-js-reveal .hero-meta-tl,
+.no-js-reveal .hero-meta-tr,
+.no-js-reveal .scroll-ind {opacity:1 !important;transform:none !important}
+
+/* ── Nav ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;transition:padding 0.5s,background 0.5s,border-color 0.5s;border-bottom:1px solid transparent}
+@media(min-width:768px){.nav{padding:22px 48px}}
+@media(min-width:1280px){.nav{padding:24px 72px}}
+.nav.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(10,9,7,0.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--hairline)}
+.nav-logo{display:flex;align-items:center;gap:14px}
+.nav-logo svg{display:block}
+.nav-logo .nav-mark{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em}
+.nav-links{display:none;gap:38px;align-items:center}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);transition:color 0.3s}
+.nav-links a:hover{color:var(--bone)}
+.nav-links a .num{color:var(--blood)}
+.nav-meta{display:none;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:var(--muted)}
+.nav-meta .pulse{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 12px var(--blood);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+@media(min-width:1024px){.nav-links{display:flex}.nav-meta{display:flex}}
+.nav-cta{display:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;border:1px solid var(--hairline-2);padding:10px 18px;color:var(--bone);transition:all 0.3s}
+.nav-cta:hover{background:var(--blood);border-color:var(--blood);color:var(--ink)}
+@media(max-width:1023px){.nav-cta{display:inline-block}}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border-top:none;padding:140px 0 100px}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero-splash{position:absolute;width:800px;height:700px;top:30%;left:55%;transform:translate(-50%,-50%);background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--blood) 0%,transparent 65%);filter:blur(45px);opacity:0.42;pointer-events:none;z-index:0;mix-blend-mode:screen}
+.hero-content{position:relative;z-index:2}
+.hero-meta-tl,.hero-meta-tr{position:absolute;top:120px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--muted);line-height:1.7;display:none}
+@media(min-width:768px){.hero-meta-tl,.hero-meta-tr{display:block}}
+.hero-meta-tl{left:48px}
+.hero-meta-tr{right:48px;text-align:right}
+@media(min-width:1280px){.hero-meta-tl{left:72px}.hero-meta-tr{right:72px}}
+
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:36px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 12px var(--blood)}
+
+.hero-title{font-family:'Bebas Neue',sans-serif;line-height:0.86;letter-spacing:-0.01em;font-size:clamp(72px,15vw,260px)}
+.hero-title .row{display:block}
+.hero-title .word{display:inline-block;overflow:hidden;vertical-align:top}
+.hero-title .word > .word-inner{display:inline-block;transform:translateY(115%)}
+.hero-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400;font-size:0.62em;vertical-align:0.18em;margin:0 0.08em;letter-spacing:0}
+.hero-title .dot{color:var(--blood)}
+
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:64px}
+.hero-text{grid-column:1 / -1;font-size:clamp(16px,1.2vw,20px);line-height:1.55;color:var(--paper);max-width:520px;font-weight:300}
+.hero-text em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-size:1.08em}
+.hero-cta-row{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:18px;margin-top:36px}
+@media(min-width:1024px){
+  .hero-text{grid-column:7 / -1}
+  .hero-cta-row{grid-column:7 / -1}
+}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;padding:22px 36px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.06em;line-height:1;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);will-change:transform;border:1px solid transparent}
+.btn-primary{background:var(--blood);color:var(--ink)}
+.btn-outline{border-color:var(--hairline-2);color:var(--bone)}
+.btn-outline:hover{border-color:var(--bone)}
+.btn .btn-inner{display:inline-flex;align-items:center;gap:14px;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);will-change:transform}
+.btn svg{transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.btn:hover svg{transform:translate(4px,-4px)}
+
+.scroll-ind{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
+.scroll-ind .label{font-size:10px}
+.scroll-ind .scroll-track{width:1px;height:54px;background:rgba(245,239,228,0.18);position:relative;overflow:hidden}
+.scroll-ind .scroll-track::after{content:'';position:absolute;left:0;right:0;top:-100%;height:50%;background:var(--blood);animation:scrollDown 2s ease-in-out infinite}
+@keyframes scrollDown{0%{top:-100%}100%{top:200%}}
+
+/* ── Marquee bands ── */
+.marquee-band{position:relative;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);padding:36px 0;overflow:hidden;width:100%}
+.marquee-band.accent{background:var(--blood);color:var(--ink);border-color:transparent}
+.marquee-track{display:inline-flex;white-space:nowrap;animation:marqueeRun 40s linear infinite;will-change:transform}
+.marquee-band.reverse .marquee-track{animation-direction:reverse;animation-duration:32s}
+@keyframes marqueeRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{display:inline-flex;align-items:center;gap:48px;padding-right:48px;font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,8.5vw,140px);line-height:0.92;letter-spacing:-0.01em}
+.marquee-item .star{color:var(--blood);font-size:0.5em}
+.marquee-band.accent .marquee-item .star{color:var(--ink)}
+.marquee-band.accent .marquee-item em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--ink);font-weight:400}
+.marquee-item em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
+
+/* ── Manifesto ── */
+#manifesto .head-title{font-size:clamp(40px,6.4vw,118px);line-height:0.96}
+#manifesto .head-title em{font-size:1.05em}
+#manifesto .head-title .underline{display:inline-block;border-bottom:5px solid var(--blood);padding-bottom:0.04em;line-height:0.9}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hairline-2);margin-top:96px}
+@media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:36px 24px;border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);position:relative}
+.stat:nth-child(2n){border-right-color:transparent}
+@media(min-width:1024px){.stat:nth-child(2n){border-right-color:var(--hairline)}.stat:nth-child(4n){border-right-color:transparent}}
+@media(min-width:768px){.stat{padding:48px 36px}}
+.stat .stat-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,7vw,128px);line-height:0.9;letter-spacing:-0.01em}
+.stat .stat-num em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
+.stat .stat-l{margin-top:18px;color:var(--muted);font-size:13px;letter-spacing:0.05em}
+
+/* ── Services ── FIXED RESPONSIVE BENTO */
+.services-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){
+  .services-grid{grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(auto,1fr)}
+  .services-grid .svc:nth-child(1){grid-column:span 7;grid-row:span 2}
+  .services-grid .svc:nth-child(2){grid-column:span 5}
+  .services-grid .svc:nth-child(3){grid-column:span 5}
+  .services-grid .svc:nth-child(4){grid-column:span 5}
+  .services-grid .svc:nth-child(5){grid-column:span 7}
+}
+.svc{position:relative;background:var(--surface);border:1px solid var(--hairline-2);padding:36px;overflow:hidden;display:flex;flex-direction:column;min-height:340px;transition:border-color 0.4s,transform 0.7s cubic-bezier(0.22,1,0.36,1)}
+@media(min-width:768px){.svc{padding:42px}}
+.svc::before{content:'';position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,46,46,0.1),transparent 65%);opacity:0;transition:opacity 0.45s;pointer-events:none}
+.svc:hover{border-color:var(--blood-soft)}
+.svc:hover::before{opacity:1}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.svc-arrow{transition:transform 0.5s cubic-bezier(0.22,1,0.36,1)}
+.svc:hover .svc-arrow{transform:translate(8px,-8px)}
+.svc-mid{margin-top:auto;padding-top:60px}
+.svc-ru{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(18px,1.4vw,22px);color:var(--muted);margin-bottom:8px}
+.svc-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,3.6vw,68px);line-height:0.92;letter-spacing:-0.005em}
+.svc-desc{margin-top:20px;color:var(--paper);max-width:440px;font-size:14px;line-height:1.6}
+@media(min-width:768px){.svc-desc{font-size:15px}}
+.svc-tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.svc-tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 12px;border:1px solid var(--hairline-2);color:var(--paper);transition:border-color 0.3s,color 0.3s}
+.svc:hover .svc-tag{border-color:var(--hairline-2)}
+
+/* ── Process timeline ── */
+.process-timeline{border-top:1px solid var(--hairline-2)}
+.proc-step{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:48px 0;border-bottom:1px solid var(--hairline-2);align-items:baseline;position:relative;transition:background 0.4s}
+.proc-step:hover{background:rgba(255,46,46,0.02)}
+.proc-step .ps-num{grid-column:1 / -1}
+.proc-step .ps-ru{grid-column:1 / -1}
+.proc-step .ps-title{grid-column:1 / -1}
+.proc-step .ps-desc{grid-column:1 / -1}
+@media(min-width:1024px){
+  .proc-step{padding:72px 0}
+  .proc-step .ps-num{grid-column:1 / span 2}
+  .proc-step .ps-ru{grid-column:3 / span 2}
+  .proc-step .ps-title{grid-column:5 / span 4}
+  .proc-step .ps-desc{grid-column:9 / span 4}
+}
+.ps-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase}
+.ps-ru{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,2vw,32px);color:var(--muted)}
+.ps-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5.4vw,96px);line-height:0.9;letter-spacing:-0.005em;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1)}
+.ps-title .pt-dot{color:var(--blood)}
+.proc-step:hover .ps-title{transform:translateX(12px)}
+.ps-desc{color:var(--paper);font-size:15px;line-height:1.6;max-width:480px}
+@media(min-width:768px){.ps-desc{font-size:17px}}
+
+/* ── Playground (interactive 3D) ── */
+#playground{position:relative;overflow:hidden}
+#playground .head-title em{color:var(--blood)}
+.play-stage{position:relative;margin-top:48px;height:560px;border:1px solid var(--hairline-2);background:linear-gradient(180deg,var(--ink-2),var(--surface));overflow:hidden}
+@media(min-width:768px){.play-stage{height:640px}}
+#play-canvas{position:absolute;inset:0;width:100%;height:100%}
+.play-info{position:absolute;left:24px;bottom:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;pointer-events:none;line-height:1.8}
+.play-info .pi-key{color:var(--bone)}
+.play-info .pi-blood{color:var(--blood)}
+.play-instructions{position:absolute;right:24px;top:24px;text-align:right;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:var(--paper);line-height:1.4;pointer-events:none;max-width:280px}
+@media(min-width:768px){.play-instructions{font-size:22px;right:36px;top:36px}.play-info{left:36px;bottom:36px}}
+.play-counter{position:absolute;right:24px;bottom:24px;font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,64px);line-height:1;color:var(--bone);pointer-events:none}
+.play-counter .pc-l{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
+@media(min-width:768px){.play-counter{right:36px;bottom:36px}}
+
+/* ── Work ── */
+#work{position:relative}
+.work-list{border-top:1px solid var(--hairline-2)}
+.work-row{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:32px 0;border-bottom:1px solid var(--hairline-2);align-items:baseline;cursor:none;transition:background 0.4s}
+@media(min-width:768px){.work-row{padding:48px 0}}
+.work-row:hover{background:rgba(255,46,46,0.025)}
+.work-num{grid-column:span 2;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--blood)}
+@media(min-width:1024px){.work-num{grid-column:span 1}}
+.work-title{grid-column:span 10;font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5.6vw,108px);line-height:0.9;letter-spacing:-0.005em;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),color 0.4s}
+@media(min-width:1024px){.work-title{grid-column:span 5}}
+.work-row:hover .work-title{transform:translateX(20px);color:var(--blood)}
+.work-tags{display:none;grid-column:span 4;flex-wrap:wrap;gap:8px}
+@media(min-width:1024px){.work-tags{display:flex}}
+.work-tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 12px;border:1px solid var(--hairline-2);color:var(--paper)}
+.work-meta{grid-column:span 12;display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+@media(min-width:1024px){.work-meta{grid-column:span 2;margin-top:0}}
+.work-kind{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase}
+.work-arrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+.work-thumb{position:fixed;top:0;left:0;width:280px;height:180px;pointer-events:none;opacity:0;transform:translate3d(-1000px,-1000px,0);transition:opacity 0.32s;z-index:6;will-change:transform,opacity;border:1px solid var(--hairline-2);overflow:hidden}
+.work-thumb.show{opacity:1}
+.work-thumb-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.work-thumb-kind{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,239,228,0.7)}
+.work-thumb-title{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:0.9;margin-top:4px;color:var(--bone)}
+
+/* ── Quote ── */
+#quote{position:relative}
+.quote-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.quote-grid .q-meta{grid-column:1 / -1}
+.quote-grid .q-body{grid-column:1 / -1}
+@media(min-width:1024px){.quote-grid .q-meta{grid-column:1 / span 2}.quote-grid .q-body{grid-column:3 / -1}}
+.quote-mark{font-family:'Instrument Serif',serif;font-size:clamp(80px,9vw,180px);line-height:0.6;color:var(--blood);display:block;margin-bottom:0}
+.quote-text{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(28px,3.6vw,68px);line-height:1.18;letter-spacing:-0.005em;color:var(--bone)}
+.quote-text em{color:var(--blood);font-style:italic}
+.quote-author{margin-top:48px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.qa-avatar{width:60px;height:60px;border:1px solid var(--hairline-2);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em}
+.qa-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.02em}
+.qa-role{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* ── FAQ ── */
+.faq-list{border-top:1px solid var(--hairline-2)}
+.faq-item{border-bottom:1px solid var(--hairline-2)}
+.faq-q{width:100%;text-align:left;padding:32px 0;display:flex;align-items:baseline;gap:24px;color:var(--bone)}
+@media(min-width:768px){.faq-q{padding:40px 0}}
+.faq-q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blood);letter-spacing:0.22em;width:48px;flex-shrink:0}
+.faq-q-text{flex:1;font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,3vw,44px);line-height:1.05;letter-spacing:-0.005em;transition:color 0.3s}
+.faq-q:hover .faq-q-text{color:var(--blood)}
+.faq-q-icon{flex-shrink:0;color:var(--muted);transition:color 0.3s,transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.faq-item.open .faq-q-icon{color:var(--blood);transform:rotate(45deg)}
+.faq-item.open .faq-q-text{color:var(--blood)}
+.faq-a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.55s cubic-bezier(0.22,1,0.36,1)}
+.faq-item.open .faq-a-wrap{grid-template-rows:1fr}
+.faq-a-inner{overflow:hidden}
+.faq-a{padding:0 0 36px 72px;color:var(--paper);font-size:15px;line-height:1.65;max-width:720px}
+@media(min-width:768px){.faq-a{font-size:17px;padding-bottom:48px}}
+
+/* ── CTA ── */
+#cta{position:relative;overflow:hidden}
+.cta-splash{position:absolute;width:900px;height:800px;top:5%;right:-10%;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--blood) 0%,transparent 65%);filter:blur(60px);opacity:0.32;pointer-events:none;mix-blend-mode:screen}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,13vw,220px);line-height:0.86;letter-spacing:-0.01em;margin-top:36px}
+.cta-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
+.cta-title .dot{color:var(--blood)}
+.cta-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:80px}
+.cta-col{grid-column:1 / -1}
+@media(min-width:1024px){.cta-col-1{grid-column:1 / span 6}.cta-col-2{grid-column:8 / span 5}}
+.cta-l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.cta-link{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:0.005em;display:inline-block;transition:color 0.3s}
+.cta-link:hover{color:var(--blood)}
+.cta-link .ch{display:inline-block;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
+.cta-link:hover .ch:nth-child(odd){transform:translateY(-4px)}
+.cta-link:hover .ch:nth-child(even){transform:translateY(4px)}
+.cta-block{margin-bottom:40px}
+.cta-address{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,2.4vw,36px);line-height:1.16;letter-spacing:0.01em}
+.cta-socials{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
+.cta-soc{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;border:1px solid var(--hairline-2);padding:10px 16px;color:var(--paper);transition:all 0.3s}
+.cta-soc:hover{background:var(--blood);color:var(--ink);border-color:var(--blood)}
+.cta-bottom{margin-top:80px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-bigbtn{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.6vw,48px);background:var(--blood);color:var(--ink);padding:28px 48px;display:inline-flex;align-items:center;gap:18px;letter-spacing:0.04em;line-height:1;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);will-change:transform}
+
+/* ── Footer ── */
+footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline)}
+.foot-mark{font-family:'Bebas Neue',sans-serif;font-size:clamp(120px,26vw,420px);line-height:0.78;letter-spacing:-0.02em;color:transparent;-webkit-text-stroke:1px rgba(245,239,228,0.18);user-select:none;display:block;overflow:hidden;cursor:none}
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:48px;margin-top:32px;border-top:1px solid var(--hairline)}
+.foot-col{grid-column:span 12}
+@media(min-width:768px){.foot-col-1{grid-column:span 4}.foot-col-2{grid-column:span 3}.foot-col-3{grid-column:span 2}.foot-col-4{grid-column:span 3}}
+.foot-col-1{display:flex;align-items:center;gap:14px}
+.foot-l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.foot-v{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.05em}
+.foot-bottom{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:24px;margin-top:24px;border-top:1px solid var(--hairline);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
+.foot-bottom > div{grid-column:span 12}
+@media(min-width:768px){.foot-bottom > div:nth-child(1){grid-column:span 5}.foot-bottom > div:nth-child(2){grid-column:span 4}.foot-bottom > div:nth-child(3){grid-column:span 3;text-align:right}}
+.foot-bottom a:hover{color:var(--bone)}
+
+/* ── Selection ── */
+::selection{background:var(--blood);color:var(--ink)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ash)}
+::-webkit-scrollbar-thumb:hover{background:var(--fog)}
+
+/* ── Misc ── */
+[data-cursor],a,button{cursor:none}
+.no-select{user-select:none}
+</style>
+</head>
+<body>
+
+<!-- ─────── LOADER ─────── -->
+<div class="loader" id="loader">
+  <div class="loader-mask" style="left:0"></div>
+  <div class="loader-mask" style="left:25%"></div>
+  <div class="loader-mask" style="left:50%"></div>
+  <div class="loader-mask" style="left:75%"></div>
+  <div class="loader-mark">
+    <div class="lm-line"><span>MADATEC</span></div>
+    <div class="lm-sub" id="lm-sub">СТУДИЯ ТЕХНОЛОГИЙ И ДИЗАЙНА</div>
+    <div class="lm-bar" id="lm-bar"></div>
+  </div>
+</div>
+
+<!-- ─────── ATMOSPHERE ─────── -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ─────── NAV ─────── -->
+<header class="nav" id="nav">
+  <a href="#hero" class="nav-logo" data-cursor="hover">
+    <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+      <rect x="2" y="2" width="56" height="56" stroke="currentColor" stroke-width="2"/>
+      <path d="M14 44 L14 16 L22 30 L30 16 L30 44" stroke="currentColor" stroke-width="3" fill="none"/>
+      <path d="M36 44 L46 16 L52 28" stroke="#FF2E2E" stroke-width="3" fill="none" stroke-linecap="square"/>
+    </svg>
+    <span class="nav-mark">MADATEC</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#work" data-cursor="hover"><span class="num">01 /</span> Работы</a>
+    <a href="#services" data-cursor="hover"><span class="num">02 /</span> Услуги</a>
+    <a href="#process" data-cursor="hover"><span class="num">03 /</span> Процесс</a>
+    <a href="#cta" data-cursor="hover"><span class="num">04 /</span> Контакт</a>
+  </nav>
+  <div class="nav-meta">
+    <span id="nav-time">ТАШКЕНТ — 00:00:00</span>
+    <span class="pulse"></span>
+  </div>
+  <a href="#cta" class="nav-cta" data-cursor="hover">МЕНЮ</a>
+</header>
+
+<!-- ─────── HERO ─────── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-splash"></div>
+  <div class="hero-meta-tl">N 41°18′37″<br/>E 69°16′47″</div>
+  <div class="hero-meta-tr">EST. 2019<br/>ТАШКЕНТ · UZ</div>
+
+  <div class="wrap hero-content">
+    <div class="hero-eyebrow fade-in">
+      <span class="dot"></span>
+      <span>MADATEC SOLUTION — СТУДИЯ ТЕХНОЛОГИЙ И ДИЗАЙНА</span>
+    </div>
+    <h1 class="hero-title">
+      <div class="row">
+        <span class="word"><span class="word-inner">ДИЗАЙН,</span></span>
+      </div>
+      <div class="row">
+        <em class="hero-em">который</em>
+        <span class="word"><span class="word-inner">СТРОИТ</span></span><span class="word"><span class="word-inner dot">.</span></span>
+      </div>
+      <div class="row">
+        <span class="word"><span class="word-inner">КОД,</span></span>
+      </div>
+      <div class="row">
+        <em class="hero-em">который</em>
+        <span class="word"><span class="word-inner">ДЫШИТ</span></span><span class="word"><span class="word-inner dot">.</span></span>
+      </div>
+    </h1>
+    <div class="hero-grid">
+      <p class="hero-text fade-up">Опытная команда дизайнеров и инженеров. Мы слушаем, спрашиваем, разбираем — и собираем заново, <em>громче</em>. Madatec создаёт цифровые продукты, которые двигаются, дышат и приводят клиентов.</p>
+      <div class="hero-cta-row fade-up">
+        <a href="#work" class="btn btn-primary" data-magnetic data-cursor="hover">
+          <span class="btn-inner"><span>СМОТРЕТЬ РАБОТЫ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+        </a>
+        <a href="#cta" class="btn btn-outline" data-magnetic data-cursor="hover">
+          <span class="btn-inner"><span>НАЧАТЬ ПРОЕКТ</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span class="label">SCROLL</span>
+    <div class="scroll-track"></div>
+  </div>
+</section>
+
+<!-- ─────── MARQUEE ─────── -->
+<div class="marquee-band">
+  <div class="marquee-track" id="marquee-1">
+    <div class="marquee-item">ДИЗАЙН <span class="star">✦</span> КОД <span class="star">✦</span> МОУШН <span class="star">✦</span> БРЕНД <span class="star">✦</span> <em>стратегия</em> <span class="star">✦</span> РОСТ <span class="star">✦</span></div>
+    <div class="marquee-item">ДИЗАЙН <span class="star">✦</span> КОД <span class="star">✦</span> МОУШН <span class="star">✦</span> БРЕНД <span class="star">✦</span> <em>стратегия</em> <span class="star">✦</span> РОСТ <span class="star">✦</span></div>
+  </div>
+</div>
+
+<!-- ─────── MANIFESTO ─────── -->
+<section id="manifesto" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 01 / Манифест ]</div>
+        <div class="num-marker" style="margin-top:8px">— СОЗДАНО ГЕНИЯМИ</div>
+      </div>
+      <h2 class="head-title manifest-title">
+        Мы не делаем <em>красивые</em> сайты.<br/>
+        Мы создаём продукты, которые <em>заслуживают</em><br/>
+        внимания и <span class="underline">отказываются быть незамеченными</span>.
+      </h2>
+    </div>
+
+    <div class="stats">
+      <div class="stat fade-up"><div class="stat-num"><span class="counter" data-to="6">0</span><em>+</em></div><div class="stat-l">ЛЕТ В РАБОТЕ</div></div>
+      <div class="stat fade-up"><div class="stat-num"><span class="counter" data-to="40">0</span><em>+</em></div><div class="stat-l">ВЫПУЩЕННЫХ ПРОДУКТОВ</div></div>
+      <div class="stat fade-up"><div class="stat-num"><span class="counter" data-to="14">0</span></div><div class="stat-l">ОТРАСЛЕЙ</div></div>
+      <div class="stat fade-up"><div class="stat-num"><span class="counter" data-to="99">0</span><em>%</em></div><div class="stat-l">ОДЕРЖИМОСТЬ ДЕТАЛЯМИ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── SERVICES ─────── -->
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 02 / Услуги ]</div>
+        <div class="num-marker" style="margin-top:8px">— УРОВЕНЬ КОДИРОВКИ</div>
+      </div>
+      <h2 class="head-title">Что мы <em>действительно</em> делаем<span style="color:var(--blood)">.</span></h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="svc fade-up" data-cursor="hover">
+        <div class="svc-top"><div class="num-marker">01</div>
+          <svg class="svc-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </div>
+        <div class="svc-mid">
+          <div class="svc-ru">Идентичность</div>
+          <h3 class="svc-title">БРЕНД И<br/>ИДЕНТИЧНОСТЬ</h3>
+        </div>
+        <p class="svc-desc">Запоминающиеся визуальные системы — логотипы, типографика, бренд-буки — спроектированные так, чтобы масштабироваться через каждую точку контакта без потери души.</p>
+        <div class="svc-tags"><span class="svc-tag">Логотип</span><span class="svc-tag">Типография</span><span class="svc-tag">Гайдлайны</span><span class="svc-tag">Нейминг</span></div>
+      </article>
+
+      <article class="svc fade-up" data-cursor="hover">
+        <div class="svc-top"><div class="num-marker">02</div>
+          <svg class="svc-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </div>
+        <div class="svc-mid">
+          <div class="svc-ru">Разработка</div>
+          <h3 class="svc-title">ВЕБ И<br/>ПРИЛОЖЕНИЯ</h3>
+        </div>
+        <p class="svc-desc">Производственные интерфейсы с WebGL, плавной анимацией и реальной производительностью.</p>
+        <div class="svc-tags"><span class="svc-tag">Next.js</span><span class="svc-tag">React</span><span class="svc-tag">Three.js</span><span class="svc-tag">GSAP</span></div>
+      </article>
+
+      <article class="svc fade-up" data-cursor="hover">
+        <div class="svc-top"><div class="num-marker">03</div>
+          <svg class="svc-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </div>
+        <div class="svc-mid">
+          <div class="svc-ru">Движение</div>
+          <h3 class="svc-title">МОУШН-<br/>ДИЗАЙН</h3>
+        </div>
+        <p class="svc-desc">Кинематографичные переходы, скролл-нарративы, микро-взаимодействия, которые оживают.</p>
+        <div class="svc-tags"><span class="svc-tag">GSAP</span><span class="svc-tag">Lottie</span><span class="svc-tag">After Effects</span></div>
+      </article>
+
+      <article class="svc fade-up" data-cursor="hover">
+        <div class="svc-top"><div class="num-marker">04</div>
+          <svg class="svc-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </div>
+        <div class="svc-mid">
+          <div class="svc-ru">SEO &amp; SMM</div>
+          <h3 class="svc-title">ПРОДВИЖЕНИЕ</h3>
+        </div>
+        <p class="svc-desc">Мы не просто запускаем — мы приводим трафик, конверсии и устойчивый рост.</p>
+        <div class="svc-tags"><span class="svc-tag">SEO</span><span class="svc-tag">Реклама</span><span class="svc-tag">Аналитика</span><span class="svc-tag">Контент</span></div>
+      </article>
+
+      <article class="svc fade-up" data-cursor="hover">
+        <div class="svc-top"><div class="num-marker">05</div>
+          <svg class="svc-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </div>
+        <div class="svc-mid">
+          <div class="svc-ru">Творчество</div>
+          <h3 class="svc-title">КРЕАТИВНОЕ<br/>НАПРАВЛЕНИЕ</h3>
+        </div>
+        <p class="svc-desc">Художественное руководство для продуктов, которым нужен уникальный, узнаваемый голос — от стратегии до финального пикселя.</p>
+        <div class="svc-tags"><span class="svc-tag">Стратегия</span><span class="svc-tag">Концепт</span><span class="svc-tag">Арт-директ</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── PROCESS ─────── -->
+<section id="process" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 03 / Процесс ]</div>
+      </div>
+      <h2 class="head-title">От идеи до <em>воздействия</em>,<br/>в четыре шага.</h2>
+    </div>
+    <ol class="process-timeline">
+      <li class="proc-step fade-up">
+        <div class="ps-num">ЭТАП 01</div>
+        <div class="ps-ru">Слушаем</div>
+        <div class="ps-title">ИЗУЧАЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-desc">Мы садимся с вами, задаём неудобные вопросы, изучаем конкурентов и выявляем настоящую задачу, которую стоит решать.</div>
+      </li>
+      <li class="proc-step fade-up">
+        <div class="ps-num">ЭТАП 02</div>
+        <div class="ps-ru">Понимаем</div>
+        <div class="ps-title">ОПРЕДЕЛЯЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-desc">Стратегия, объём, карта сайта, бренд-столпы, метрики успеха. К концу этой фазы вы видите проект до того, как он построен.</div>
+      </li>
+      <li class="proc-step fade-up">
+        <div class="ps-num">ЭТАП 03</div>
+        <div class="ps-ru">Воплощаем</div>
+        <div class="ps-title">СОЗДАЁМ<span class="pt-dot">.</span></div>
+        <div class="ps-desc">Мы выбираем смелое направление. Каркасы, прототипы, исследования движения — отшлифованные до тех пор, пока работа не станет неузнаваемой среди других.</div>
+      </li>
+      <li class="proc-step fade-up">
+        <div class="ps-num">ЭТАП 04</div>
+        <div class="ps-ru">Запускаем</div>
+        <div class="ps-title">ВНЕДРЯЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-desc">Производственная инженерия. Запускаем. Измеряем. Итерируем. Затем продолжаем ранжироваться, конвертировать и расти вместе с вами.</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ─────── MARQUEE ACCENT ─────── -->
+<div class="marquee-band accent reverse">
+  <div class="marquee-track" id="marquee-2">
+    <div class="marquee-item">ОТКРЫТЫ К ПРОЕКТАМ Q3 <span class="star">●</span> БРОНИРОВАНИЕ ОТКРЫТО <span class="star">●</span> <em>5-недельные спринты</em> <span class="star">●</span> МИРОВАЯ РАБОТА <span class="star">●</span></div>
+    <div class="marquee-item">ОТКРЫТЫ К ПРОЕКТАМ Q3 <span class="star">●</span> БРОНИРОВАНИЕ ОТКРЫТО <span class="star">●</span> <em>5-недельные спринты</em> <span class="star">●</span> МИРОВАЯ РАБОТА <span class="star">●</span></div>
+  </div>
+</div>
+
+<!-- ─────── PLAYGROUND (interactive 3D) ─────── -->
+<section id="playground" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 04 / Игровая ]</div>
+        <div class="num-marker" style="margin-top:8px">— ПОПРОБУЙ САМ</div>
+      </div>
+      <h2 class="head-title">Поиграй<br/><em>с нами</em>.</h2>
+    </div>
+
+    <div class="play-stage" id="play-stage" data-cursor="drag">
+      <canvas id="play-canvas"></canvas>
+      <div class="play-instructions">«Захвати фигуру курсором. Брось её. Повтори. <br/>Так мы относимся к коду.»</div>
+      <div class="play-info">
+        <div><span class="pi-key">[ Перетаскивай ]</span> — взять фигуру</div>
+        <div><span class="pi-key">[ Отпусти ]</span> — отпустить</div>
+        <div><span class="pi-blood">[ ●  WEBGL ]</span> — реальное время</div>
+      </div>
+      <div class="play-counter"><span class="pc-l">БРОСКОВ</span><span id="throw-count">0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── WORK ─────── -->
+<section id="work" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 05 / Избранные работы ]</div>
+        <div class="num-marker" style="margin-top:8px">— УЗРЕТЬ ВЕЛИКОЛЕПИЕ</div>
+      </div>
+      <h2 class="head-title">От стартапов<br/>до <em>глобальных игроков</em>.</h2>
+    </div>
+
+    <div class="work-list">
+      <a href="#" class="work-row" data-cursor="hover" data-thumb="0" data-grad="linear-gradient(135deg,#1a1a1a 0%,#2a1414 50%,#ff2e2e 130%)" data-kind="Mobile App · Brand" data-title="Watch Vault App">
+        <div class="work-num">01</div>
+        <div class="work-title">WATCH VAULT</div>
+        <div class="work-tags"><span class="work-tag">iOS</span><span class="work-tag">Android</span><span class="work-tag">Бренд</span><span class="work-tag">Моушн</span></div>
+        <div class="work-meta"><span class="work-kind">Mobile App · Brand</span><span class="work-arrow">↗ 2024</span></div>
+      </a>
+      <a href="#" class="work-row" data-cursor="hover" data-thumb="1" data-grad="linear-gradient(160deg,#0e0e0e 0%,#1d1d1d 60%,#3a0606 100%)" data-kind="Enterprise Platform" data-title="BRS Analytics">
+        <div class="work-num">02</div>
+        <div class="work-title">BRS</div>
+        <div class="work-tags"><span class="work-tag">SaaS</span><span class="work-tag">Аналитика</span><span class="work-tag">Веб-приложение</span></div>
+        <div class="work-meta"><span class="work-kind">Enterprise Platform</span><span class="work-arrow">↗ 2024</span></div>
+      </a>
+      <a href="#" class="work-row" data-cursor="hover" data-thumb="2" data-grad="linear-gradient(135deg,#131313 0%,#1f1f1f 40%,#ff2e2e 200%)" data-kind="Real-Time SaaS" data-title="Telecom Car">
+        <div class="work-num">03</div>
+        <div class="work-title">TELECOM CAR</div>
+        <div class="work-tags"><span class="work-tag">Real-time</span><span class="work-tag">Логистика</span><span class="work-tag">Дашборд</span></div>
+        <div class="work-meta"><span class="work-kind">Real-Time SaaS</span><span class="work-arrow">↗ 2023</span></div>
+      </a>
+      <a href="#" class="work-row" data-cursor="hover" data-thumb="3" data-grad="linear-gradient(120deg,#0d0d0d 0%,#181818 50%,#2a0606 100%)" data-kind="Brand · Web" data-title="GECO Innovations">
+        <div class="work-num">04</div>
+        <div class="work-title">GECO INNOVATIONS</div>
+        <div class="work-tags"><span class="work-tag">Архитектура</span><span class="work-tag">Бренд</span><span class="work-tag">Веб</span></div>
+        <div class="work-meta"><span class="work-kind">Brand · Web</span><span class="work-arrow">↗ 2023</span></div>
+      </a>
+    </div>
+
+    <div style="margin-top:64px;display:flex;justify-content:center">
+      <a href="#cta" class="btn btn-outline" data-magnetic data-cursor="hover">
+        <span class="btn-inner"><span>ВЕСЬ АРХИВ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="work-thumb" id="work-thumb">
+  <div class="work-thumb-inner">
+    <div class="work-thumb-kind" id="thumb-kind"></div>
+    <div class="work-thumb-title" id="thumb-title"></div>
+  </div>
+</div>
+
+<!-- ─────── QUOTE ─────── -->
+<section id="quote" class="section">
+  <div class="wrap">
+    <div class="quote-grid">
+      <div class="q-meta">
+        <div class="label">[ 06 / Слово клиента ]</div>
+      </div>
+      <div class="q-body">
+        <span class="quote-mark">«</span>
+        <blockquote class="quote-text">Madatec не просто сделали сайт — они <em>завоевали место</em> на рынке. Продукт выглядит так, будто его делала команда втрое больше.</blockquote>
+        <div class="quote-author">
+          <div class="qa-avatar">Д.А.</div>
+          <div>
+            <div class="qa-name">ДАВРОН АБДУЛЛАЕВ</div>
+            <div class="qa-role">Основатель — GECO Innovations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── FAQ ─────── -->
+<section id="faq" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="head-meta">
+        <div class="label">[ 07 / Вопросы ]</div>
+      </div>
+      <h2 class="head-title">Возможные<br/><em>вопросы</em>.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q" data-cursor="hover">
+          <span class="faq-q-num">01</span>
+          <span class="faq-q-text">Сколько по времени занимает проект?</span>
+          <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Бренд-идентичность — 3–5 недель. Маркетинговый сайт — 5–8 недель. Полная разработка продукта — 10–16 недель. Мы работаем быстро, но никогда в ущерб качеству.</div></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-cursor="hover">
+          <span class="faq-q-num">02</span>
+          <span class="faq-q-text">Работаете ли с клиентами за пределами Узбекистана?</span>
+          <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Да. Мы запускали проекты для клиентов из СНГ, MENA и Европы. Работа async-first с чётко спланированными еженедельными встречами.</div></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-cursor="hover">
+          <span class="faq-q-num">03</span>
+          <span class="faq-q-text">Сколько стоит проект?</span>
+          <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Лендинги стартуют от $8K и могут масштабироваться до шестизначных сумм для полноценной разработки продукта. Мы дадим вам прозрачную смету после 30-минутного созвона.</div></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-cursor="hover">
+          <span class="faq-q-num">04</span>
+          <span class="faq-q-text">Поможете ли после запуска?</span>
+          <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Всегда. Мы предлагаем месячные ретейнеры на дизайн, рост и инженерию — большинство наших клиентов остаются с нами годами.</div></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" data-cursor="hover">
+          <span class="faq-q-num">05</span>
+          <span class="faq-q-text">Можете работать с нашей внутренней командой?</span>
+          <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Абсолютно. Мы чисто встраиваемся в внутренние команды продукта, маркетинга и инженерии — передавая документированные системы, а не «чёрные ящики».</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── CTA ─────── -->
+<section id="cta" class="section">
+  <div class="cta-splash"></div>
+  <div class="wrap">
+    <div class="label">[ 08 / Контакт ]</div>
+    <div class="num-marker" style="margin-top:8px">— ДОБРО ПОЖАЛОВАТЬ</div>
+    <h2 class="cta-title">
+      ДАВАЙТЕ<br/>СОЗДАДИМ<br/>
+      <em>что-то</em><br/>
+      НЕЗАБЫВАЕМОЕ<span class="dot">.</span>
+    </h2>
+
+    <div class="cta-grid">
+      <div class="cta-col cta-col-1">
+        <div class="cta-block">
+          <div class="cta-l">НАПИШИТЕ НАМ</div>
+          <a href="mailto:info@madetec.uz" class="cta-link" data-cursor="hover" id="email-link">info@madetec.uz</a>
+        </div>
+        <div class="cta-block">
+          <div class="cta-l">ПОЗВОНИТЕ</div>
+          <a href="tel:+998977476044" class="cta-link" data-cursor="hover" id="phone-link">+998 97 747 60 44</a>
+        </div>
+      </div>
+      <div class="cta-col cta-col-2">
+        <div class="cta-block">
+          <div class="cta-l">СТУДИЯ</div>
+          <div class="cta-address">8/14 НУРОНИЙЛАР<br/>МИРАБАДСКИЙ РАЙОН<br/>ТАШКЕНТ — UZ</div>
+        </div>
+        <div class="cta-socials">
+          <a href="#" class="cta-soc" data-cursor="hover">Instagram</a>
+          <a href="#" class="cta-soc" data-cursor="hover">Behance</a>
+          <a href="#" class="cta-soc" data-cursor="hover">LinkedIn</a>
+          <a href="#" class="cta-soc" data-cursor="hover">Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <a href="mailto:info@madetec.uz" class="cta-bigbtn" data-magnetic data-cursor="hover">
+        <span class="btn-inner"><span>НАЧАТЬ ПРОЕКТ</span><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────── FOOTER ─────── -->
+<footer>
+  <div class="wrap">
+    <div class="foot-mark no-select">MADATEC</div>
+    <div class="foot-grid">
+      <div class="foot-col foot-col-1">
+        <svg width="28" height="28" viewBox="0 0 60 60" fill="none">
+          <rect x="2" y="2" width="56" height="56" stroke="currentColor" stroke-width="2"/>
+          <path d="M14 44 L14 16 L22 30 L30 16 L30 44" stroke="currentColor" stroke-width="3" fill="none"/>
+          <path d="M36 44 L46 16 L52 28" stroke="#FF2E2E" stroke-width="3" fill="none" stroke-linecap="square"/>
+        </svg>
+        <span class="f-mono" style="font-size:13px">Madatec Solution LLC.</span>
+      </div>
+      <div class="foot-col foot-col-2">
+        <div class="foot-l">EMAIL</div>
+        <div class="foot-v">info@madetec.uz</div>
+      </div>
+      <div class="foot-col foot-col-3">
+        <div class="foot-l">ТЕЛЕФОН</div>
+        <div class="foot-v">+998 97 747 60 44</div>
+      </div>
+      <div class="foot-col foot-col-4">
+        <div class="foot-l">МЕСТНОЕ ВРЕМЯ</div>
+        <div class="foot-v" id="foot-time">ТАШКЕНТ — 00:00</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 MADATEC SOLUTION LLC. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</div>
+      <div>СПРОЕКТИРОВАНО И ПОСТРОЕНО ВНУТРИ КОМАНДЫ</div>
+      <div><a href="#hero" data-cursor="hover">↑ НАВЕРХ</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+<!-- Failsafe: hide loader after 3.5s no matter what (in case of network issues) -->
+<script>
+setTimeout(function(){
+  var l = document.getElementById('loader');
+  if(l && l.style.display !== 'none'){ l.style.transition = 'opacity 0.6s'; l.style.opacity = '0'; setTimeout(function(){ l.style.display = 'none'; }, 700); }
+  // If GSAP failed to load, force-reveal content
+  if(typeof gsap === 'undefined'){
+    document.body.classList.add('no-js-reveal');
+  }
+}, 3500);
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   MADATEC — JavaScript
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+
+  // ─── 1. Custom Cursor (rAF batched, GPU-promoted) ────
+  function initCursor(){
+    // Skip on touch / no-hover devices — saves a permanent rAF loop
+    if(!window.matchMedia('(hover: hover)').matches) return;
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    if(!dot || !ring) return;
+    let mx = -100, my = -100, rx = -100, ry = -100;
+
+    // mousemove just stores coords — no DOM writes here
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+    }, {passive: true});
+
+    function tick(){
+      // dot: snap to cursor (no lerp), updated once per frame max
+      dot.style.transform = `translate3d(${mx}px,${my}px,0) translate3d(-50%,-50%,0)`;
+      // ring: smoothly trails
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate3d(-50%,-50%,0)`;
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // hover detection (mouseover only fires on element boundary changes — cheap)
+    document.addEventListener('mouseover', e => {
+      const t = e.target;
+      const ds = t.closest('[data-cursor]');
+      ring.classList.remove('hover','text','drag');
+      if(!ds) return;
+      const v = ds.dataset.cursor;
+      if(v === 'hover') ring.classList.add('hover');
+      else if(v === 'text') ring.classList.add('text');
+      else if(v === 'drag') ring.classList.add('drag');
+    });
+  }
+
+  // ─── 2. Magnetic Buttons (rAF throttled) ─────────────
+  function initMagnetic(){
+    document.querySelectorAll('[data-magnetic]').forEach(el => {
+      const inner = el.querySelector('.btn-inner');
+      let pending = false, mx = 0, my = 0;
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        mx = e.clientX - (r.left + r.width/2);
+        my = e.clientY - (r.top + r.height/2);
+        if(!pending){
+          pending = true;
+          requestAnimationFrame(() => {
+            el.style.transform = `translate3d(${mx*0.22}px,${my*0.22}px,0)`;
+            if(inner) inner.style.transform = `translate3d(${mx*0.12}px,${my*0.12}px,0)`;
+            pending = false;
+          });
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+        if(inner) inner.style.transform = '';
+      });
+    });
+  }
+
+  // ─── 3. Service card glow follow (rAF throttled) ──────
+  function initSvcGlow(){
+    document.querySelectorAll('.svc').forEach(card => {
+      let pending = false, nx = 0, ny = 0;
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        nx = e.clientX - r.left;
+        ny = e.clientY - r.top;
+        if(!pending){
+          pending = true;
+          requestAnimationFrame(() => {
+            card.style.setProperty('--mx', nx + 'px');
+            card.style.setProperty('--my', ny + 'px');
+            pending = false;
+          });
+        }
+      });
+    });
+  }
+
+  // ─── 4. FAQ ───────────────────────────────────────────
+  function initFAQ(){
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  }
+
+  // ─── 5. Live time ─────────────────────────────────────
+  function initTime(){
+    const navT = document.getElementById('nav-time');
+    const footT = document.getElementById('foot-time');
+    function tick(){
+      const d = new Date();
+      const t = new Date(d.toLocaleString('en-US', {timeZone:'Asia/Tashkent'}));
+      const hh = String(t.getHours()).padStart(2,'0');
+      const mm = String(t.getMinutes()).padStart(2,'0');
+      const ss = String(t.getSeconds()).padStart(2,'0');
+      if(navT) navT.textContent = `ТАШКЕНТ — ${hh}:${mm}:${ss}`;
+      if(footT) footT.textContent = `ТАШКЕНТ — ${hh}:${mm}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // ─── 6. Nav scrolled ──────────────────────────────────
+  function initNav(){
+    const nav = document.getElementById('nav');
+    function onScroll(){
+      if(window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
+  // ─── 7. Smooth scroll ─────────────────────────────────
+  function initSmoothScroll(){
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if(href === '#' || !href) return;
+        const target = document.querySelector(href);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 20;
+        window.scrollTo({top:y, behavior:'smooth'});
+      });
+    });
+  }
+
+  // ─── 8. Work hover thumbnail (rAF runs only when active) ──
+  function initWorkThumb(){
+    const thumb = document.getElementById('work-thumb');
+    const thumbKind = document.getElementById('thumb-kind');
+    const thumbTitle = document.getElementById('thumb-title');
+    if(!thumb) return;
+    let active = false;
+    let raf = null;
+    let tx=0,ty=0,cx=0,cy=0;
+    let scale = 0.84, targetScale = 0.84;
+
+    function tick(){
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      scale += (targetScale - scale) * 0.16;
+      thumb.style.transform = `translate3d(${cx}px,${cy}px,0) translate3d(-50%,-50%,0) scale(${scale.toFixed(3)})`;
+      if(active || Math.abs(tx-cx) > 0.5 || Math.abs(ty-cy) > 0.5 || Math.abs(targetScale - scale) > 0.005){
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+
+    function onMove(e){ tx=e.clientX; ty=e.clientY; if(!raf) raf = requestAnimationFrame(tick); }
+
+    document.querySelectorAll('.work-row').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        active = true;
+        targetScale = 1;
+        thumb.style.background = row.dataset.grad || '';
+        thumbKind.textContent = row.dataset.kind || '';
+        thumbTitle.textContent = row.dataset.title || '';
+        thumb.classList.add('show');
+        window.addEventListener('mousemove', onMove, {passive:true});
+        if(!raf) raf = requestAnimationFrame(tick);
+      });
+      row.addEventListener('mouseleave', () => {
+        active = false;
+        targetScale = 0.84;
+        thumb.classList.remove('show');
+        window.removeEventListener('mousemove', onMove);
+        if(!raf) raf = requestAnimationFrame(tick);
+      });
+    });
+  }
+
+  // ─── 9. Loader ────────────────────────────────────────
+  function runLoader(){
+    if(typeof gsap === 'undefined'){ document.getElementById('loader').style.display='none'; return Promise.resolve(); }
+    const tl = gsap.timeline();
+    tl.to('.loader-mark .lm-line span', {y:0, duration:0.9, ease:'power3.out', delay:0.2})
+      .to('#lm-bar', {width:120, duration:0.7, ease:'power2.inOut'}, '-=0.5')
+      .to('#lm-sub', {opacity:1, duration:0.5, ease:'power2.out'}, '-=0.5')
+      .to('#lm-bar', {width:0, left:'auto', right:'50%', duration:0.5, ease:'power2.inOut'}, '+=0.4')
+      .to('.loader-mark', {opacity:0, duration:0.4, ease:'power2.out'}, '-=0.2')
+      .to('.loader-mask', {scaleY:0, duration:1.0, ease:'power4.inOut', stagger:0.06, transformOrigin:'top'}, '-=0.3')
+      .set('#loader', {display:'none'});
+    return tl;
+  }
+
+  // ─── 10. Hero text reveal ─────────────────────────────
+  function animateHero(){
+    if(typeof gsap === 'undefined') return;
+    gsap.to('.hero-title .word-inner', {y:0, duration:1.1, ease:'power4.out', stagger:0.05, delay:0.1});
+    gsap.fromTo('.hero-em', {opacity:0, y:30}, {opacity:1, y:0, duration:0.9, ease:'power3.out', stagger:0.08, delay:0.4});
+    gsap.fromTo('.hero-eyebrow', {opacity:0, y:20}, {opacity:1, y:0, duration:0.7, ease:'power2.out', delay:0.05});
+    gsap.fromTo('.hero-text', {opacity:0, y:30}, {opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.7});
+    gsap.fromTo('.hero-cta-row', {opacity:0, y:30}, {opacity:1, y:0, duration:0.9, ease:'power3.out', delay:0.85});
+    gsap.fromTo('.hero-meta-tl,.hero-meta-tr,.scroll-ind', {opacity:0}, {opacity:1, duration:1.0, delay:1.0});
+  }
+
+  // ─── 11. Scroll-triggered reveals ─────────────────────
+  function initScrollAnimations(){
+    if(typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Section heads — head-title
+    document.querySelectorAll('.section .head-title').forEach(el => {
+      const text = el.innerHTML;
+      // Don't split here; just slide & fade.
+      gsap.fromTo(el, {opacity:0, y:50}, {
+        opacity:1, y:0, duration:1.1, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 80%'}
+      });
+    });
+    document.querySelectorAll('.section .head-meta').forEach(el => {
+      gsap.fromTo(el, {opacity:0, y:20}, {
+        opacity:1, y:0, duration:0.7, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 85%'}
+      });
+    });
+
+    // Generic fade-up
+    document.querySelectorAll('.fade-up').forEach((el, i) => {
+      gsap.fromTo(el, {opacity:0, y:50}, {
+        opacity:1, y:0, duration:0.95, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%'}
+      });
+    });
+    document.querySelectorAll('.fade-in').forEach(el => {
+      gsap.fromTo(el, {opacity:0}, {opacity:1, duration:1.0, ease:'power2.out',
+        scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+
+    // Stats stagger
+    gsap.fromTo('.stat', {opacity:0, y:40}, {
+      opacity:1, y:0, duration:0.85, ease:'power3.out', stagger:0.12,
+      scrollTrigger:{trigger:'.stats', start:'top 75%'}
+    });
+
+    // Counters
+    document.querySelectorAll('.counter').forEach(el => {
+      const to = parseFloat(el.dataset.to) || 0;
+      const obj = {v:0};
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => {
+          gsap.to(obj, {v:to, duration:1.8, ease:'power2.out', onUpdate:()=>{ el.textContent = Math.round(obj.v); }});
+        }
+      });
+    });
+
+    // Service cards stagger
+    gsap.fromTo('.svc', {opacity:0, y:60}, {
+      opacity:1, y:0, duration:0.95, ease:'power3.out', stagger:0.12,
+      scrollTrigger:{trigger:'.services-grid', start:'top 80%'}
+    });
+
+    // Process steps stagger
+    gsap.fromTo('.proc-step', {opacity:0, y:40}, {
+      opacity:1, y:0, duration:0.9, ease:'power3.out', stagger:0.15,
+      scrollTrigger:{trigger:'.process-timeline', start:'top 78%'}
+    });
+
+    // Work rows stagger
+    gsap.fromTo('.work-row', {opacity:0, y:40}, {
+      opacity:1, y:0, duration:0.85, ease:'power3.out', stagger:0.1,
+      scrollTrigger:{trigger:'.work-list', start:'top 82%'}
+    });
+
+    // Quote
+    gsap.fromTo('.quote-text', {opacity:0, y:40}, {
+      opacity:1, y:0, duration:1.2, ease:'power3.out',
+      scrollTrigger:{trigger:'.quote-text', start:'top 80%'}
+    });
+    gsap.fromTo('.quote-mark', {opacity:0, scale:0.5}, {
+      opacity:1, scale:1, duration:1.0, ease:'back.out(1.5)',
+      scrollTrigger:{trigger:'.quote-mark', start:'top 85%'}
+    });
+    gsap.fromTo('.quote-author', {opacity:0, y:20}, {
+      opacity:1, y:0, duration:0.8, ease:'power3.out', delay:0.3,
+      scrollTrigger:{trigger:'.quote-author', start:'top 85%'}
+    });
+
+    // FAQ items
+    gsap.fromTo('.faq-item', {opacity:0, y:30}, {
+      opacity:1, y:0, duration:0.7, ease:'power2.out', stagger:0.07,
+      scrollTrigger:{trigger:'.faq-list', start:'top 85%'}
+    });
+
+    // CTA title
+    gsap.fromTo('.cta-title', {opacity:0, y:60}, {
+      opacity:1, y:0, duration:1.2, ease:'power3.out',
+      scrollTrigger:{trigger:'.cta-title', start:'top 80%'}
+    });
+    gsap.fromTo('.cta-grid > *', {opacity:0, y:30}, {
+      opacity:1, y:0, duration:0.9, ease:'power3.out', stagger:0.15,
+      scrollTrigger:{trigger:'.cta-grid', start:'top 85%'}
+    });
+
+    // PERF: removed hero-canvas parallax scrub (was forcing repaints on scroll)
+    // PERF: replaced footer text-stroke scrub with one-shot onEnter (text-stroke
+    //       changes invalidate text caches — bad to scrub continuously)
+    ScrollTrigger.create({
+      trigger: '.foot-mark',
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to('.foot-mark', {
+          duration: 1.2, ease: 'power2.out',
+          WebkitTextStroke: '1px rgba(255,46,46,0.55)'
+        });
+      }
+    });
+  }
+
+  // ─── 12. Wrap email link characters for kinetic effect ─
+  function wrapKinetic(el){
+    if(!el) return;
+    const text = el.textContent;
+    el.innerHTML = '';
+    for(const c of text){
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = c === ' ' ? '\u00A0' : c;
+      el.appendChild(s);
+    }
+  }
+
+  // ─── 13. Three.js Hero scene (perf-tuned) ─────────────
+  function initHero3D(){
+    if(typeof THREE === 'undefined') return;
+    const canvas = document.getElementById('hero-canvas');
+    if(!canvas) return;
+    const sec = document.getElementById('hero');
+    let W = sec.clientWidth, H = sec.clientHeight;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 100);
+    camera.position.set(0, 0, 4.4);
+
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setSize(W, H, false);
+    renderer.setClearColor(0x000000, 0);
+
+    // PERF: subdivision 5 → 3 (642 verts → 162 verts, 4× cheaper displacement loop)
+    const geo = new THREE.IcosahedronGeometry(1.25, 3);
+    const basePos = geo.attributes.position.array.slice();
+    const inner = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+      color:0x0c0a08, roughness:0.36, metalness:0.7,
+      emissive:0xff2e2e, emissiveIntensity:0.06, flatShading:true
+    }));
+
+    // Wireframe shell
+    const wireGeo = new THREE.IcosahedronGeometry(1.5, 1);
+    const wireMat = new THREE.LineBasicMaterial({color:0xff2e2e, transparent:true, opacity:0.55});
+    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(wireGeo), wireMat);
+
+    // Particle halo (reduced count)
+    const pCount = 220;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(pCount * 3);
+    for(let i=0;i<pCount;i++){
+      const r = 1.95 + Math.random()*1.1;
+      const th = Math.random()*Math.PI*2;
+      const ph = Math.acos(2*Math.random()-1);
+      pPos[i*3] = r*Math.sin(ph)*Math.cos(th);
+      pPos[i*3+1] = r*Math.sin(ph)*Math.sin(th);
+      pPos[i*3+2] = r*Math.cos(ph);
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+    const pMat = new THREE.PointsMaterial({size:0.02, color:0xf5efe4, transparent:true, opacity:0.55});
+    const points = new THREE.Points(pGeo, pMat);
+
+    const group = new THREE.Group();
+    group.add(inner); group.add(wire); group.add(points);
+    scene.add(group);
+
+    // Lights
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(2,3,4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff2e2e, 1.7);
+    rim.position.set(-3,-1,-2); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+
+    // Mouse
+    let mx=0, my=0;
+    window.addEventListener('mousemove', e => {
+      mx = (e.clientX / window.innerWidth) * 2 - 1;
+      my = -((e.clientY / window.innerHeight) * 2 - 1);
+    }, {passive: true});
+
+    // Resize
+    function onResize(){
+      W = sec.clientWidth; H = sec.clientHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W/H;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', onResize);
+
+    // PERF: pause render loop when section is offscreen
+    let isVisible = true;
+    const io = new IntersectionObserver(entries => {
+      isVisible = entries[0].isIntersecting;
+    }, {threshold: 0});
+    io.observe(sec);
+
+    const clock = new THREE.Clock();
+    const positions = inner.geometry.attributes.position;
+    function tick(){
+      requestAnimationFrame(tick);
+      if(!isVisible) return;  // skip all work when hero is off-screen
+
+      const t = clock.getElapsedTime();
+      // displacement loop (only 162 verts now)
+      for(let i=0;i<positions.count;i++){
+        const ix = i*3;
+        const bx = basePos[ix], by = basePos[ix+1], bz = basePos[ix+2];
+        const n =
+          Math.sin(bx*2.4 + t*0.9)*0.07 +
+          Math.cos(by*1.8 + t*1.1)*0.06 +
+          Math.sin(bz*2.1 + t*0.7)*0.05;
+        const s = 1 + n;
+        positions.array[ix] = bx*s;
+        positions.array[ix+1] = by*s;
+        positions.array[ix+2] = bz*s;
+      }
+      positions.needsUpdate = true;
+      // PERF: skip computeVertexNormals — flatShading derives normals in-shader
+
+      const tRotY = mx * 0.6 + t*0.16;
+      const tRotX = -my*0.45 + t*0.07;
+      group.rotation.y += (tRotY - group.rotation.y) * 0.04;
+      group.rotation.x += (tRotX - group.rotation.x) * 0.04;
+      points.rotation.y -= 0.0009;
+      points.rotation.x += 0.0004;
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  }
+
+  // ─── 14. Three.js Playground (interactive shapes) ─────
+  function initPlayground(){
+    if(typeof THREE === 'undefined') return;
+    const canvas = document.getElementById('play-canvas');
+    const stage = document.getElementById('play-stage');
+    const counterEl = document.getElementById('throw-count');
+    if(!canvas || !stage) return;
+
+    let W = stage.clientWidth, H = stage.clientHeight;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, W/H, 0.1, 100);
+    camera.position.set(0, 0, 8);
+
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setSize(W, H, false);
+    renderer.setClearColor(0x000000, 0);
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.42));
+    const key = new THREE.DirectionalLight(0xffffff, 0.95);
+    key.position.set(3,5,5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff2e2e, 1.1);
+    rim.position.set(-3,-2,-1); scene.add(rim);
+
+    // Bounds (in world coords) — derived from camera/aspect
+    function getBounds(){
+      const fov = camera.fov * Math.PI/180;
+      const heightHalf = Math.tan(fov/2) * camera.position.z;
+      const widthHalf = heightHalf * camera.aspect;
+      return {x: widthHalf - 0.6, y: heightHalf - 0.6};
+    }
+    let bounds = getBounds();
+
+    // Shapes
+    const shapes = [];
+    const palette = [0xff2e2e, 0xf5efe4, 0xebe4d4, 0xff2e2e, 0x2a2722];
+    const geoms = [
+      new THREE.IcosahedronGeometry(0.55, 0),
+      new THREE.BoxGeometry(0.85, 0.85, 0.85),
+      new THREE.TorusGeometry(0.5, 0.18, 16, 60),
+      new THREE.OctahedronGeometry(0.62, 0),
+      new THREE.TorusKnotGeometry(0.42, 0.13, 80, 16),
+      new THREE.DodecahedronGeometry(0.55, 0),
+      new THREE.ConeGeometry(0.55, 0.95, 32)
+    ];
+
+    for(let i=0;i<7;i++){
+      const g = geoms[i];
+      const isAccent = i === 0 || i === 4;
+      const mat = new THREE.MeshStandardMaterial({
+        color: isAccent ? 0xff2e2e : (i%2===0 ? 0xf5efe4 : 0x16140f),
+        roughness: 0.42,
+        metalness: 0.45,
+        flatShading: i === 1 || i === 3
+      });
+      const m = new THREE.Mesh(g, mat);
+      m.position.set((Math.random()*2-1)*bounds.x*0.7, (Math.random()*2-1)*bounds.y*0.6, 0);
+      m.userData.vx = (Math.random()*2-1)*0.012;
+      m.userData.vy = (Math.random()*2-1)*0.012;
+      m.userData.rotvx = (Math.random()*2-1)*0.014;
+      m.userData.rotvy = (Math.random()*2-1)*0.014;
+      m.userData.idx = i;
+      scene.add(m);
+      shapes.push(m);
+    }
+
+    // Mouse / pointer
+    const raycaster = new THREE.Raycaster();
+    const mouseV = new THREE.Vector2(0, 0);
+    let mouseWorld = new THREE.Vector3();
+    let prevWorld = new THREE.Vector3();
+    let dragged = null;
+    let dragOffset = new THREE.Vector3();
+    let velX = 0, velY = 0;
+    let throwCount = 0;
+
+    function ndcFromEvent(clientX, clientY){
+      const r = canvas.getBoundingClientRect();
+      mouseV.x = ((clientX - r.left) / r.width) * 2 - 1;
+      mouseV.y = -((clientY - r.top) / r.height) * 2 + 1;
+    }
+    // Compute mouseWorld from mouseV (called once per frame inside tick, not per event)
+    function projectMouseWorld(){
+      raycaster.setFromCamera(mouseV, camera);
+      const t = -raycaster.ray.origin.z / raycaster.ray.direction.z;
+      mouseWorld.copy(raycaster.ray.origin).add(raycaster.ray.direction.clone().multiplyScalar(t));
+    }
+
+    canvas.addEventListener('pointermove', e => {
+      ndcFromEvent(e.clientX, e.clientY);
+    }, {passive: true});
+    canvas.addEventListener('pointerdown', e => {
+      ndcFromEvent(e.clientX, e.clientY);
+      projectMouseWorld();
+      raycaster.setFromCamera(mouseV, camera);
+      const hits = raycaster.intersectObjects(shapes);
+      if(hits.length){
+        dragged = hits[0].object;
+        dragOffset.copy(dragged.position).sub(mouseWorld);
+        dragged.userData.vx = 0;
+        dragged.userData.vy = 0;
+        velX = 0; velY = 0;
+        try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+      }
+    });
+    function release(e){
+      if(dragged){
+        dragged.userData.vx = velX * 1.4;
+        dragged.userData.vy = velY * 1.4;
+        if(Math.abs(velX) > 0.04 || Math.abs(velY) > 0.04){
+          throwCount++;
+          if(counterEl) counterEl.textContent = String(throwCount).padStart(2,'0');
+        }
+        dragged = null;
+        try{ if(e && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId); }catch(_){}
+      }
+    }
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('pointerleave', release);
+
+    function onResize(){
+      W = stage.clientWidth; H = stage.clientHeight;
+      renderer.setSize(W, H, false);
+      camera.aspect = W/H;
+      camera.updateProjectionMatrix();
+      bounds = getBounds();
+    }
+    window.addEventListener('resize', onResize);
+
+    // PERF: pause render when stage is offscreen
+    let isVisible = false;
+    const io = new IntersectionObserver(entries => {
+      isVisible = entries[0].isIntersecting;
+    }, {threshold: 0});
+    io.observe(stage);
+
+    const clock = new THREE.Clock();
+    function tick(){
+      requestAnimationFrame(tick);
+      if(!isVisible) return;  // skip all work when playground is off-screen
+      const dt = Math.min(clock.getDelta(), 0.033);
+
+      // PERF: project mouse to world once per frame (instead of per pointermove)
+      prevWorld.copy(mouseWorld);
+      projectMouseWorld();
+      // smoothed velocity from frame delta
+      velX = velX * 0.5 + (mouseWorld.x - prevWorld.x) * 0.5;
+      velY = velY * 0.5 + (mouseWorld.y - prevWorld.y) * 0.5;
+
+      shapes.forEach((m, i) => {
+        if(m === dragged){
+          // follow mouse
+          const tx = mouseWorld.x + dragOffset.x;
+          const ty = mouseWorld.y + dragOffset.y;
+          m.position.x += (tx - m.position.x) * 0.32;
+          m.position.y += (ty - m.position.y) * 0.32;
+          m.rotation.x += 0.02;
+          m.rotation.y += 0.02;
+        } else {
+          // physics: cursor repulsion (subtle), wall bounce, friction
+          const dx = m.position.x - mouseWorld.x;
+          const dy = m.position.y - mouseWorld.y;
+          const d = Math.sqrt(dx*dx + dy*dy);
+          if(d < 1.4 && d > 0.001){
+            const f = (1.4 - d) * 0.012;
+            m.userData.vx += (dx/d) * f;
+            m.userData.vy += (dy/d) * f;
+          }
+          // velocity
+          m.position.x += m.userData.vx;
+          m.position.y += m.userData.vy;
+          // walls
+          if(m.position.x > bounds.x){ m.position.x = bounds.x; m.userData.vx *= -0.7; }
+          if(m.position.x < -bounds.x){ m.position.x = -bounds.x; m.userData.vx *= -0.7; }
+          if(m.position.y > bounds.y){ m.position.y = bounds.y; m.userData.vy *= -0.7; }
+          if(m.position.y < -bounds.y){ m.position.y = -bounds.y; m.userData.vy *= -0.7; }
+          // friction
+          m.userData.vx *= 0.985;
+          m.userData.vy *= 0.985;
+          // ambient drift
+          m.userData.vx += (Math.sin(clock.elapsedTime * 0.3 + i) * 0.00006);
+          m.userData.vy += (Math.cos(clock.elapsedTime * 0.4 + i*1.3) * 0.00006);
+          // rotation
+          m.rotation.x += m.userData.rotvx;
+          m.rotation.y += m.userData.rotvy;
+        }
+      });
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  }
+
+  // ─── 15. Marquee duplicate (extra safety) ─────────────
+  // CSS handles it; nothing needed.
+
+  // ─── 16. Boot ─────────────────────────────────────────
+  function boot(){
+    initCursor();
+    initMagnetic();
+    initSvcGlow();
+    initFAQ();
+    initTime();
+    initNav();
+    initSmoothScroll();
+    initWorkThumb();
+    wrapKinetic(document.getElementById('email-link'));
+    wrapKinetic(document.getElementById('phone-link'));
+    initHero3D();
+    initPlayground();
+    initScrollAnimations();
+
+    runLoader();
+    setTimeout(animateHero, 600);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
+</body>
+</html>
