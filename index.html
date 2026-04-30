@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
   .section-head .head-title{grid-column:4 / -1}
 }
 
-.head-title{font-family:'Bebas Neue',sans-serif;line-height:0.88;letter-spacing:-0.005em;font-size:clamp(56px,9vw,160px)}
+.head-title{font-family:'Bebas Neue',sans-serif;line-height:0.92;letter-spacing:-0.005em;font-size:clamp(48px,7.5vw,140px);overflow-wrap:anywhere;word-break:break-word}
 .head-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
 
 /* ── Reveal helpers ── */
@@ -145,16 +145,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 #hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .hero-splash{position:absolute;width:800px;height:700px;top:30%;left:55%;transform:translate(-50%,-50%);background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--blood) 0%,transparent 65%);filter:blur(45px);opacity:0.42;pointer-events:none;z-index:0;mix-blend-mode:screen}
 .hero-content{position:relative;z-index:2}
-.hero-meta-tl,.hero-meta-tr{position:absolute;top:120px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--muted);line-height:1.7;display:none}
-@media(min-width:768px){.hero-meta-tl,.hero-meta-tr{display:block}}
-.hero-meta-tl{left:48px}
-.hero-meta-tr{right:48px;text-align:right}
-@media(min-width:1280px){.hero-meta-tl{left:72px}.hero-meta-tr{right:72px}}
+.hero-meta-tl,.hero-meta-tr{position:absolute;top:96px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--muted);line-height:1.7;display:none;z-index:3}
+@media(min-width:1280px){.hero-meta-tl,.hero-meta-tr{display:block}}
+.hero-meta-tl{left:72px}
+.hero-meta-tr{right:72px;text-align:right}
 
 .hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:36px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
 .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 12px var(--blood)}
 
-.hero-title{font-family:'Bebas Neue',sans-serif;line-height:0.86;letter-spacing:-0.01em;font-size:clamp(72px,15vw,260px)}
+.hero-title{font-family:'Bebas Neue',sans-serif;line-height:0.86;letter-spacing:-0.01em;font-size:clamp(64px,13vw,220px)}
 .hero-title .row{display:block}
 .hero-title .word{display:inline-block;overflow:hidden;vertical-align:top}
 .hero-title .word > .word-inner{display:inline-block;transform:translateY(115%)}
@@ -178,8 +177,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .btn svg{transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
 .btn:hover svg{transform:translate(4px,-4px)}
 
-.scroll-ind{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
-.scroll-ind .label{font-size:10px}
+.scroll-ind{position:absolute;right:28px;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}
+@media(max-height:760px){.scroll-ind{display:none}}
+@media(min-width:1280px){.scroll-ind{right:72px}}
+.scroll-ind .label{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:0.3em}
 .scroll-ind .scroll-track{width:1px;height:54px;background:rgba(245,239,228,0.18);position:relative;overflow:hidden}
 .scroll-ind .scroll-track::after{content:'';position:absolute;left:0;right:0;top:-100%;height:50%;background:var(--blood);animation:scrollDown 2s ease-in-out infinite}
 @keyframes scrollDown{0%{top:-100%}100%{top:200%}}
@@ -247,15 +248,20 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .proc-step .ps-title{grid-column:1 / -1}
 .proc-step .ps-desc{grid-column:1 / -1}
 @media(min-width:1024px){
-  .proc-step{padding:72px 0}
+  .proc-step{padding:64px 0;row-gap:32px}
   .proc-step .ps-num{grid-column:1 / span 2}
   .proc-step .ps-ru{grid-column:3 / span 2}
+  .proc-step .ps-title{grid-column:5 / span 8}
+  .proc-step .ps-desc{grid-column:5 / span 8;max-width:560px}
+}
+@media(min-width:1400px){
+  .proc-step{padding:72px 0;row-gap:0}
   .proc-step .ps-title{grid-column:5 / span 4}
-  .proc-step .ps-desc{grid-column:9 / span 4}
+  .proc-step .ps-desc{grid-column:9 / span 4;max-width:none}
 }
 .ps-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase}
 .ps-ru{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,2vw,32px);color:var(--muted)}
-.ps-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5.4vw,96px);line-height:0.9;letter-spacing:-0.005em;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1)}
+.ps-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4.8vw,80px);line-height:0.9;letter-spacing:-0.005em;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1)}
 .ps-title .pt-dot{color:var(--blood)}
 .proc-step:hover .ps-title{transform:translateX(12px)}
 .ps-desc{color:var(--paper);font-size:15px;line-height:1.6;max-width:480px}
@@ -270,11 +276,17 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .play-info{position:absolute;left:24px;bottom:24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;pointer-events:none;line-height:1.8}
 .play-info .pi-key{color:var(--bone)}
 .play-info .pi-blood{color:var(--blood)}
-.play-instructions{position:absolute;right:24px;top:24px;text-align:right;font-family:'Instrument Serif',serif;font-style:italic;font-size:18px;color:var(--paper);line-height:1.4;pointer-events:none;max-width:280px}
-@media(min-width:768px){.play-instructions{font-size:22px;right:36px;top:36px}.play-info{left:36px;bottom:36px}}
+.play-instructions{position:absolute;right:24px;top:80px;text-align:right;font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;color:var(--paper);line-height:1.4;pointer-events:none;max-width:240px;display:none}
+@media(min-width:768px){.play-instructions{display:block;font-size:20px;right:36px;top:96px;max-width:280px}.play-info{left:36px;bottom:36px}}
 .play-counter{position:absolute;right:24px;bottom:24px;font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,64px);line-height:1;color:var(--bone);pointer-events:none}
 .play-counter .pc-l{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
 @media(min-width:768px){.play-counter{right:36px;bottom:36px}}
+
+.play-controls{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:8px;z-index:4}
+@media(min-width:768px){.play-controls{left:36px;top:36px;flex-direction:row}}
+.play-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(245,239,228,0.04);border:1px solid var(--hairline-2);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--paper);transition:all 0.3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.play-btn:hover{background:var(--blood);border-color:var(--blood);color:var(--ink)}
+.play-btn.active{background:var(--blood);border-color:var(--blood);color:var(--ink)}
 
 /* ── Work ── */
 #work{position:relative}
@@ -335,7 +347,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 /* ── CTA ── */
 #cta{position:relative;overflow:hidden}
 .cta-splash{position:absolute;width:900px;height:800px;top:5%;right:-10%;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--blood) 0%,transparent 65%);filter:blur(60px);opacity:0.32;pointer-events:none;mix-blend-mode:screen}
-.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,13vw,220px);line-height:0.86;letter-spacing:-0.01em;margin-top:36px}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,10vw,180px);line-height:0.9;letter-spacing:-0.01em;margin-top:36px;word-break:break-word;hyphens:none;overflow-wrap:anywhere}
 .cta-title em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--blood);font-weight:400}
 .cta-title .dot{color:var(--blood)}
 .cta-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:80px}
@@ -637,11 +649,21 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 
     <div class="play-stage" id="play-stage" data-cursor="drag">
       <canvas id="play-canvas"></canvas>
-      <div class="play-instructions">«Захвати фигуру курсором. Брось её. Повтори. <br/>Так мы относимся к коду.»</div>
+      <div class="play-instructions">«Хватай, бросай, наблюдай. <br/>Как мы и работаем.»</div>
+      <div class="play-controls">
+        <button class="play-btn" id="btn-scatter" data-cursor="hover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-9-9c2.5 0 4.8 1 6.4 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span>РАЗБРОСАТЬ</span>
+        </button>
+        <button class="play-btn" id="btn-gravity" data-cursor="hover">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M5 15l7 7 7-7"/></svg>
+          <span>ГРАВИТАЦИЯ: ВЫКЛ</span>
+        </button>
+      </div>
       <div class="play-info">
-        <div><span class="pi-key">[ Перетаскивай ]</span> — взять фигуру</div>
-        <div><span class="pi-key">[ Отпусти ]</span> — отпустить</div>
-        <div><span class="pi-blood">[ ●  WEBGL ]</span> — реальное время</div>
+        <div><span class="pi-key">[ Зажми ]</span> чтобы взять</div>
+        <div><span class="pi-key">[ Отпусти ]</span> чтобы бросить</div>
+        <div><span class="pi-blood">[ ●  WEBGL ]</span> в реальном времени</div>
       </div>
       <div class="play-counter"><span class="pc-l">БРОСКОВ</span><span id="throw-count">0</span></div>
     </div>
@@ -1338,6 +1360,8 @@ setTimeout(function(){
     const canvas = document.getElementById('play-canvas');
     const stage = document.getElementById('play-stage');
     const counterEl = document.getElementById('throw-count');
+    const scatterBtn = document.getElementById('btn-scatter');
+    const gravityBtn = document.getElementById('btn-gravity');
     if(!canvas || !stage) return;
 
     let W = stage.clientWidth, H = stage.clientHeight;
@@ -1366,82 +1390,121 @@ setTimeout(function(){
     }
     let bounds = getBounds();
 
-    // Shapes
+    // Shapes — each gets a bounding radius for collision/picking
     const shapes = [];
-    const palette = [0xff2e2e, 0xf5efe4, 0xebe4d4, 0xff2e2e, 0x2a2722];
     const geoms = [
-      new THREE.IcosahedronGeometry(0.55, 0),
-      new THREE.BoxGeometry(0.85, 0.85, 0.85),
-      new THREE.TorusGeometry(0.5, 0.18, 16, 60),
-      new THREE.OctahedronGeometry(0.62, 0),
-      new THREE.TorusKnotGeometry(0.42, 0.13, 80, 16),
-      new THREE.DodecahedronGeometry(0.55, 0),
-      new THREE.ConeGeometry(0.55, 0.95, 32)
+      {g: new THREE.IcosahedronGeometry(0.62, 0), r: 0.62},
+      {g: new THREE.BoxGeometry(0.95, 0.95, 0.95), r: 0.7},
+      {g: new THREE.TorusGeometry(0.55, 0.2, 16, 60), r: 0.75},
+      {g: new THREE.OctahedronGeometry(0.7, 0), r: 0.7},
+      {g: new THREE.TorusKnotGeometry(0.46, 0.15, 80, 16), r: 0.65},
+      {g: new THREE.DodecahedronGeometry(0.62, 0), r: 0.62},
+      {g: new THREE.ConeGeometry(0.6, 1.05, 32), r: 0.62}
     ];
 
     for(let i=0;i<7;i++){
-      const g = geoms[i];
       const isAccent = i === 0 || i === 4;
       const mat = new THREE.MeshStandardMaterial({
         color: isAccent ? 0xff2e2e : (i%2===0 ? 0xf5efe4 : 0x16140f),
         roughness: 0.42,
         metalness: 0.45,
-        flatShading: i === 1 || i === 3
+        flatShading: i === 1 || i === 3,
+        emissive: 0x000000,
+        emissiveIntensity: 0
       });
-      const m = new THREE.Mesh(g, mat);
-      m.position.set((Math.random()*2-1)*bounds.x*0.7, (Math.random()*2-1)*bounds.y*0.6, 0);
-      m.userData.vx = (Math.random()*2-1)*0.012;
-      m.userData.vy = (Math.random()*2-1)*0.012;
-      m.userData.rotvx = (Math.random()*2-1)*0.014;
-      m.userData.rotvy = (Math.random()*2-1)*0.014;
-      m.userData.idx = i;
+      const m = new THREE.Mesh(geoms[i].g, mat);
+      // spread shapes evenly so they don't overlap on init
+      const angle = (i / 7) * Math.PI * 2;
+      const radius = 2.2;
+      m.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.6, 0);
+      m.userData = {
+        vx: 0, vy: 0,
+        rotvx: (Math.random()*2-1)*0.012,
+        rotvy: (Math.random()*2-1)*0.012,
+        idx: i,
+        radius: geoms[i].r,
+        baseScale: 1,
+        targetScale: 1,
+        currentScale: 1,
+        isAccent: isAccent
+      };
       scene.add(m);
       shapes.push(m);
     }
 
     // Mouse / pointer
     const raycaster = new THREE.Raycaster();
-    const mouseV = new THREE.Vector2(0, 0);
-    let mouseWorld = new THREE.Vector3();
-    let prevWorld = new THREE.Vector3();
+    raycaster.params.Mesh = {threshold: 0};
+    const mouseV = new THREE.Vector2(-2, -2); // start off-screen
+    let mouseWorld = new THREE.Vector3(99, 99, 0);
+    let prevWorld = new THREE.Vector3(99, 99, 0);
     let dragged = null;
+    let hovered = null;
     let dragOffset = new THREE.Vector3();
     let velX = 0, velY = 0;
     let throwCount = 0;
+    let mouseInside = false;
+    let gravityOn = false;
 
     function ndcFromEvent(clientX, clientY){
       const r = canvas.getBoundingClientRect();
       mouseV.x = ((clientX - r.left) / r.width) * 2 - 1;
       mouseV.y = -((clientY - r.top) / r.height) * 2 + 1;
     }
-    // Compute mouseWorld from mouseV (called once per frame inside tick, not per event)
     function projectMouseWorld(){
       raycaster.setFromCamera(mouseV, camera);
       const t = -raycaster.ray.origin.z / raycaster.ray.direction.z;
       mouseWorld.copy(raycaster.ray.origin).add(raycaster.ray.direction.clone().multiplyScalar(t));
     }
+    function pickShape(){
+      // Use raycaster for accurate picking against actual mesh geometry
+      raycaster.setFromCamera(mouseV, camera);
+      const hits = raycaster.intersectObjects(shapes, false);
+      if(hits.length) return hits[0].object;
+      // Fallback: bounding-circle picking (catches near-misses for easier grabbing)
+      let best = null, bestD = Infinity;
+      for(const s of shapes){
+        const dx = s.position.x - mouseWorld.x;
+        const dy = s.position.y - mouseWorld.y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if(d < s.userData.radius * 1.15 && d < bestD){
+          bestD = d;
+          best = s;
+        }
+      }
+      return best;
+    }
 
     canvas.addEventListener('pointermove', e => {
       ndcFromEvent(e.clientX, e.clientY);
+      mouseInside = true;
     }, {passive: true});
+    canvas.addEventListener('pointerenter', () => { mouseInside = true; });
+    canvas.addEventListener('pointerleave', e => {
+      mouseInside = false;
+      mouseV.set(-2, -2);
+      release(e);
+    });
     canvas.addEventListener('pointerdown', e => {
       ndcFromEvent(e.clientX, e.clientY);
       projectMouseWorld();
-      raycaster.setFromCamera(mouseV, camera);
-      const hits = raycaster.intersectObjects(shapes);
-      if(hits.length){
-        dragged = hits[0].object;
+      const picked = pickShape();
+      if(picked){
+        dragged = picked;
         dragOffset.copy(dragged.position).sub(mouseWorld);
         dragged.userData.vx = 0;
         dragged.userData.vy = 0;
+        dragged.userData.targetScale = 1.18; // grab pop
         velX = 0; velY = 0;
         try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+        e.preventDefault();
       }
     });
     function release(e){
       if(dragged){
-        dragged.userData.vx = velX * 1.4;
-        dragged.userData.vy = velY * 1.4;
+        dragged.userData.vx = velX * 1.6;
+        dragged.userData.vy = velY * 1.6;
+        dragged.userData.targetScale = 1.0;
         if(Math.abs(velX) > 0.04 || Math.abs(velY) > 0.04){
           throwCount++;
           if(counterEl) counterEl.textContent = String(throwCount).padStart(2,'0');
@@ -1452,7 +1515,32 @@ setTimeout(function(){
     }
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
-    canvas.addEventListener('pointerleave', release);
+
+    // Scatter button — give every shape a random velocity
+    if(scatterBtn){
+      scatterBtn.addEventListener('click', () => {
+        shapes.forEach(s => {
+          const a = Math.random() * Math.PI * 2;
+          const speed = 0.08 + Math.random() * 0.12;
+          s.userData.vx = Math.cos(a) * speed;
+          s.userData.vy = Math.sin(a) * speed;
+          s.userData.rotvx = (Math.random()*2-1) * 0.08;
+          s.userData.rotvy = (Math.random()*2-1) * 0.08;
+        });
+        // brief button feedback
+        scatterBtn.classList.add('active');
+        setTimeout(() => scatterBtn.classList.remove('active'), 250);
+      });
+    }
+    // Gravity toggle
+    if(gravityBtn){
+      gravityBtn.addEventListener('click', () => {
+        gravityOn = !gravityOn;
+        gravityBtn.classList.toggle('active', gravityOn);
+        const span = gravityBtn.querySelector('span');
+        if(span) span.textContent = gravityOn ? 'ГРАВИТАЦИЯ: ВКЛ' : 'ГРАВИТАЦИЯ: ВЫКЛ';
+      });
+    }
 
     function onResize(){
       W = stage.clientWidth; H = stage.clientHeight;
@@ -1463,7 +1551,6 @@ setTimeout(function(){
     }
     window.addEventListener('resize', onResize);
 
-    // PERF: pause render when stage is offscreen
     let isVisible = false;
     const io = new IntersectionObserver(entries => {
       isVisible = entries[0].isIntersecting;
@@ -1473,54 +1560,143 @@ setTimeout(function(){
     const clock = new THREE.Clock();
     function tick(){
       requestAnimationFrame(tick);
-      if(!isVisible) return;  // skip all work when playground is off-screen
+      if(!isVisible) return;
       const dt = Math.min(clock.getDelta(), 0.033);
 
-      // PERF: project mouse to world once per frame (instead of per pointermove)
+      // Update mouse world projection once per frame
       prevWorld.copy(mouseWorld);
-      projectMouseWorld();
-      // smoothed velocity from frame delta
-      velX = velX * 0.5 + (mouseWorld.x - prevWorld.x) * 0.5;
-      velY = velY * 0.5 + (mouseWorld.y - prevWorld.y) * 0.5;
+      if(mouseInside) projectMouseWorld();
+      velX = velX * 0.55 + (mouseWorld.x - prevWorld.x) * 0.45;
+      velY = velY * 0.55 + (mouseWorld.y - prevWorld.y) * 0.45;
 
+      // Detect hovered shape (only when not dragging)
+      let nextHovered = null;
+      if(mouseInside && !dragged){
+        nextHovered = pickShape();
+      }
+      if(nextHovered !== hovered){
+        // Reset previous hover
+        if(hovered && hovered !== dragged){
+          hovered.userData.targetScale = 1.0;
+          hovered.material.emissive.setHex(0x000000);
+          hovered.material.emissiveIntensity = 0;
+        }
+        // Apply new hover
+        if(nextHovered){
+          nextHovered.userData.targetScale = 1.08;
+          nextHovered.material.emissive.setHex(nextHovered.userData.isAccent ? 0xff2e2e : 0xff2e2e);
+          nextHovered.material.emissiveIntensity = 0.18;
+        }
+        hovered = nextHovered;
+      }
+
+      // Update each shape
       shapes.forEach((m, i) => {
+        // Smooth scale animation toward target
+        m.userData.currentScale += (m.userData.targetScale - m.userData.currentScale) * 0.18;
+        m.scale.setScalar(m.userData.currentScale);
+
         if(m === dragged){
-          // follow mouse
           const tx = mouseWorld.x + dragOffset.x;
           const ty = mouseWorld.y + dragOffset.y;
           m.position.x += (tx - m.position.x) * 0.32;
           m.position.y += (ty - m.position.y) * 0.32;
-          m.rotation.x += 0.02;
-          m.rotation.y += 0.02;
+          m.rotation.x += 0.025;
+          m.rotation.y += 0.025;
         } else {
-          // physics: cursor repulsion (subtle), wall bounce, friction
-          const dx = m.position.x - mouseWorld.x;
-          const dy = m.position.y - mouseWorld.y;
-          const d = Math.sqrt(dx*dx + dy*dy);
-          if(d < 1.4 && d > 0.001){
-            const f = (1.4 - d) * 0.012;
-            m.userData.vx += (dx/d) * f;
-            m.userData.vy += (dy/d) * f;
+          // Gravity
+          if(gravityOn){
+            m.userData.vy -= 0.0035;
           }
-          // velocity
+          // Apply velocity
           m.position.x += m.userData.vx;
           m.position.y += m.userData.vy;
-          // walls
-          if(m.position.x > bounds.x){ m.position.x = bounds.x; m.userData.vx *= -0.7; }
-          if(m.position.x < -bounds.x){ m.position.x = -bounds.x; m.userData.vx *= -0.7; }
-          if(m.position.y > bounds.y){ m.position.y = bounds.y; m.userData.vy *= -0.7; }
-          if(m.position.y < -bounds.y){ m.position.y = -bounds.y; m.userData.vy *= -0.7; }
-          // friction
-          m.userData.vx *= 0.985;
-          m.userData.vy *= 0.985;
-          // ambient drift
-          m.userData.vx += (Math.sin(clock.elapsedTime * 0.3 + i) * 0.00006);
-          m.userData.vy += (Math.cos(clock.elapsedTime * 0.4 + i*1.3) * 0.00006);
-          // rotation
+          // Wall bounce
+          const r = m.userData.radius * 0.5;
+          if(m.position.x > bounds.x - r){ m.position.x = bounds.x - r; m.userData.vx *= -0.72; }
+          if(m.position.x < -bounds.x + r){ m.position.x = -bounds.x + r; m.userData.vx *= -0.72; }
+          if(m.position.y > bounds.y - r){ m.position.y = bounds.y - r; m.userData.vy *= -0.72; }
+          if(m.position.y < -bounds.y + r){
+            m.position.y = -bounds.y + r;
+            m.userData.vy *= -0.72;
+            // Friction on floor when gravity is on (helps shapes settle)
+            if(gravityOn) m.userData.vx *= 0.92;
+          }
+          // Air friction (lower when gravity is on so shapes still fall briskly)
+          const fric = gravityOn ? 0.995 : 0.985;
+          m.userData.vx *= fric;
+          m.userData.vy *= fric;
+          // Subtle ambient drift (only when not gravitied)
+          if(!gravityOn){
+            m.userData.vx += Math.sin(clock.elapsedTime * 0.3 + i) * 0.00006;
+            m.userData.vy += Math.cos(clock.elapsedTime * 0.4 + i*1.3) * 0.00006;
+          }
+          // Rotation
           m.rotation.x += m.userData.rotvx;
           m.rotation.y += m.userData.rotvy;
+          // Damp rotation gradually
+          m.userData.rotvx *= 0.992;
+          m.userData.rotvy *= 0.992;
         }
       });
+
+      // Shape-to-shape collision (sphere approximation)
+      for(let i=0; i<shapes.length; i++){
+        const a = shapes[i];
+        for(let j=i+1; j<shapes.length; j++){
+          const b = shapes[j];
+          const dx = b.position.x - a.position.x;
+          const dy = b.position.y - a.position.y;
+          const minD = (a.userData.radius + b.userData.radius) * 0.85;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if(dist < minD && dist > 0.001){
+            // Resolve overlap
+            const overlap = (minD - dist) * 0.5;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            // Don't move dragged shape; push the other by full overlap
+            if(a === dragged){
+              b.position.x += nx * overlap * 2;
+              b.position.y += ny * overlap * 2;
+            } else if(b === dragged){
+              a.position.x -= nx * overlap * 2;
+              a.position.y -= ny * overlap * 2;
+            } else {
+              a.position.x -= nx * overlap;
+              a.position.y -= ny * overlap;
+              b.position.x += nx * overlap;
+              b.position.y += ny * overlap;
+            }
+            // Elastic collision response (only for non-dragged pairs)
+            if(a !== dragged && b !== dragged){
+              const avx = a.userData.vx, avy = a.userData.vy;
+              const bvx = b.userData.vx, bvy = b.userData.vy;
+              // Velocity along collision normal
+              const va = avx * nx + avy * ny;
+              const vb = bvx * nx + bvy * ny;
+              const exchange = (va - vb) * 0.85;
+              a.userData.vx -= exchange * nx;
+              a.userData.vy -= exchange * ny;
+              b.userData.vx += exchange * nx;
+              b.userData.vy += exchange * ny;
+              // Add slight rotation kick from collision
+              a.userData.rotvx += (Math.random()-0.5) * 0.01;
+              a.userData.rotvy += (Math.random()-0.5) * 0.01;
+              b.userData.rotvx += (Math.random()-0.5) * 0.01;
+              b.userData.rotvy += (Math.random()-0.5) * 0.01;
+            } else if(b === dragged){
+              // Dragged shape pushes the other away
+              const va = (a.userData.vx * nx + a.userData.vy * ny);
+              a.userData.vx += (-va * 1.2 + velX * 0.3) * nx * 0.5;
+              a.userData.vy += (-va * 1.2 + velY * 0.3) * ny * 0.5;
+            } else if(a === dragged){
+              const vb = (b.userData.vx * nx + b.userData.vy * ny);
+              b.userData.vx += (-vb * 1.2 + velX * 0.3) * nx * 0.5;
+              b.userData.vy += (-vb * 1.2 + velY * 0.3) * ny * 0.5;
+            }
+          }
+        }
+      }
 
       renderer.render(scene, camera);
     }
