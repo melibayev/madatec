@@ -118,7 +118,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .no-js-reveal .hero-cta-row,
 .no-js-reveal .hero-meta-tl,
 .no-js-reveal .hero-meta-tr,
-.no-js-reveal .scroll-ind {opacity:1 !important;transform:none !important}
+.no-js-reveal .scroll-ind,
+.no-js-reveal .cta-badge {opacity:1 !important;transform:none !important}
+.no-js-reveal .manifesto-deco {opacity:0.6 !important}
+.no-js-reveal .quote-deco {opacity:0.55 !important}
 
 /* ── Nav ── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;transition:padding 0.5s,background 0.5s,border-color 0.5s;border-bottom:1px solid transparent}
@@ -129,8 +132,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .nav-logo svg{display:block}
 .nav-logo .nav-mark{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.04em}
 .nav-links{display:none;gap:38px;align-items:center}
-.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);transition:color 0.3s}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);transition:color 0.3s;position:relative;padding-bottom:3px}
 .nav-links a:hover{color:var(--bone)}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--blood);transform:scaleX(0);transform-origin:right;transition:transform 0.5s cubic-bezier(0.85,0,0.15,1)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav-links a .num{color:var(--blood)}
 .nav-meta{display:none;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:var(--muted)}
 .nav-meta .pulse{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 12px var(--blood);animation:pulse 1.5s ease-in-out infinite}
@@ -248,16 +253,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .proc-step .ps-title{grid-column:1 / -1}
 .proc-step .ps-desc{grid-column:1 / -1}
 @media(min-width:1024px){
-  .proc-step{padding:64px 0;row-gap:32px}
+  .proc-step{padding:64px 0;row-gap:24px}
   .proc-step .ps-num{grid-column:1 / span 2}
   .proc-step .ps-ru{grid-column:3 / span 2}
   .proc-step .ps-title{grid-column:5 / span 8}
-  .proc-step .ps-desc{grid-column:5 / span 8;max-width:560px}
-}
-@media(min-width:1400px){
-  .proc-step{padding:72px 0;row-gap:0}
-  .proc-step .ps-title{grid-column:5 / span 4}
-  .proc-step .ps-desc{grid-column:9 / span 4;max-width:none}
+  .proc-step .ps-desc{grid-column:5 / span 8;max-width:620px}
 }
 .ps-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase}
 .ps-ru{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,2vw,32px);color:var(--muted)}
@@ -356,9 +356,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .cta-l{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
 .cta-link{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:0.005em;display:inline-block;transition:color 0.3s}
 .cta-link:hover{color:var(--blood)}
-.cta-link .ch{display:inline-block;transition:transform 0.4s cubic-bezier(0.22,1,0.36,1)}
-.cta-link:hover .ch:nth-child(odd){transform:translateY(-4px)}
-.cta-link:hover .ch:nth-child(even){transform:translateY(4px)}
 .cta-block{margin-bottom:40px}
 .cta-address{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,2.4vw,36px);line-height:1.16;letter-spacing:0.01em}
 .cta-socials{margin-top:32px;display:flex;gap:10px;flex-wrap:wrap}
@@ -379,7 +376,10 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 .foot-bottom{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding-top:24px;margin-top:24px;border-top:1px solid var(--hairline);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}
 .foot-bottom > div{grid-column:span 12}
 @media(min-width:768px){.foot-bottom > div:nth-child(1){grid-column:span 5}.foot-bottom > div:nth-child(2){grid-column:span 4}.foot-bottom > div:nth-child(3){grid-column:span 3;text-align:right}}
+.foot-bottom a{position:relative;padding-bottom:2px;display:inline-block}
+.foot-bottom a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 0.5s cubic-bezier(0.85,0,0.15,1)}
 .foot-bottom a:hover{color:var(--bone)}
+.foot-bottom a:hover::after{transform:scaleX(1);transform-origin:left}
 
 /* ── Selection ── */
 ::selection{background:var(--blood);color:var(--ink)}
@@ -387,6 +387,80 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 ::-webkit-scrollbar-track{background:var(--ink)}
 ::-webkit-scrollbar-thumb{background:var(--ash)}
 ::-webkit-scrollbar-thumb:hover{background:var(--fog)}
+
+/* ═══════════════════════════════════════════════════════════
+   MOTION ENHANCEMENTS — interactive text, decorations
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Hover underline (left→right wipe in, right exit) ── */
+.hl{position:relative;display:inline-block}
+.hl::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 0.6s cubic-bezier(0.85,0,0.15,1)}
+.hl:hover::after{transform:scaleX(1);transform-origin:left}
+a:hover .hl::after,button:hover .hl::after{transform:scaleX(1);transform-origin:left}
+
+/* ── Scramble — visual cue (subtle red flash on hover) ── */
+[data-scramble]{display:inline-block;cursor:none;transition:color 0.2s}
+[data-scramble]::before{content:'';position:absolute;display:none}
+
+/* ── Magnetic chars (email / phone) ── */
+.kinetic-mag{display:inline-block;position:relative}
+.kinetic-mag .mag-char{display:inline-block;transition:transform 0.45s cubic-bezier(0.22,1,0.36,1),color 0.3s;will-change:transform}
+.kinetic-mag:hover .mag-char{color:var(--blood)}
+
+/* ── Manifesto orbital decoration ── */
+.manifesto-deco{position:absolute;right:-90px;top:54%;width:380px;height:380px;transform:translateY(-50%);pointer-events:none;z-index:0;opacity:0.6}
+.manifesto-deco svg{width:100%;height:100%;overflow:visible}
+@media(max-width:1199px){.manifesto-deco{display:none}}
+
+/* ── Quote section background « ── */
+.quote-deco{position:absolute;left:-30px;top:-40px;width:540px;height:540px;pointer-events:none;z-index:0;opacity:0.55;animation:quoteSway 14s ease-in-out infinite}
+.quote-deco svg{width:100%;height:100%;overflow:visible}
+.quote-deco text{fill:transparent;stroke:rgba(255,46,46,0.5);stroke-width:1.4;font-family:'Instrument Serif',serif;font-style:italic}
+@keyframes quoteSway{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
+@media(max-width:1024px){.quote-deco{display:none}}
+.quote-grid{position:relative;z-index:1}
+
+/* ── Quote brackets pulse ── */
+.quote-mark{transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1),color 0.4s;display:inline-block;transform-origin:bottom left}
+.q-body:hover .quote-mark{transform:rotate(-8deg) scale(1.08);color:var(--blood)}
+
+/* ── Quote avatar pulse ── */
+.qa-avatar{transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1),background 0.4s,color 0.4s,border-color 0.4s}
+.quote-author:hover .qa-avatar{background:var(--blood);color:var(--ink);border-color:var(--blood);transform:rotate(-6deg) scale(1.08)}
+
+/* ── FAQ vertical indicator + question hover ── */
+.faq-q{position:relative}
+.faq-q::before{content:'';position:absolute;left:-8px;top:50%;width:2px;height:0;background:var(--blood);transform:translateY(-50%);transition:height 0.45s cubic-bezier(0.22,1,0.36,1)}
+.faq-q:hover::before{height:55%}
+.faq-item.open .faq-q::before{height:78%}
+@media(min-width:768px){.faq-q::before{left:-16px}}
+
+/* ── Work title scramble color cue ── */
+.work-row .work-title[data-scramble]{transition:transform 0.5s cubic-bezier(0.22,1,0.36,1),color 0.4s}
+
+/* ── CTA badge stamp ── */
+.cta-badge{position:absolute;right:48px;bottom:80px;width:180px;height:180px;pointer-events:none;z-index:2}
+@media(min-width:1280px){.cta-badge{right:80px;bottom:120px;width:220px;height:220px}}
+.cta-badge svg{width:100%;height:100%;overflow:visible}
+.cta-badge .badge-rot{animation:badgeRot 22s linear infinite;transform-origin:100px 100px}
+@keyframes badgeRot{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.cta-badge .badge-text{fill:var(--bone);font-family:'JetBrains Mono',monospace;font-weight:500}
+.cta-badge .badge-center-bg{fill:var(--blood)}
+.cta-badge .badge-center-text{fill:var(--ink);font-family:'Bebas Neue',sans-serif;font-weight:400}
+.cta-badge .badge-arrow{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:square}
+@media(max-width:768px){.cta-badge{display:none}}
+
+/* ── Hero kinetic title hover ── */
+.hero-title .word-inner{transition:color 0.35s,transform 0.4s cubic-bezier(0.22,1,0.36,1);display:inline-block}
+.hero-title .row:hover .word-inner{color:var(--blood)}
+
+/* ── Service title hover bounce ── */
+.svc-title{transition:transform 0.5s cubic-bezier(0.22,1,0.36,1)}
+.svc:hover .svc-title{transform:translateX(6px)}
+
+/* ── Section label hover red flash ── */
+.label-hover{transition:color 0.3s}
+.label-hover:hover{color:var(--blood)}
 
 /* ── Misc ── */
 [data-cursor],a,button{cursor:none}
@@ -493,6 +567,28 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 
 <!-- ─────── MANIFESTO ─────── -->
 <section id="manifesto" class="section">
+  <div class="manifesto-deco" aria-hidden="true">
+    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(255,46,46,0.32)" stroke-width="1" stroke-dasharray="3 7"/>
+        <circle cx="200" cy="20" r="6" fill="#ff2e2e"/>
+        <circle cx="200" cy="20" r="11" fill="none" stroke="rgba(255,46,46,0.5)" stroke-width="1"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="70s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="200" cy="200" r="125" fill="none" stroke="rgba(245,239,228,0.2)" stroke-width="1"/>
+        <circle cx="325" cy="200" r="3" fill="#f5efe4"/>
+        <circle cx="75" cy="200" r="2" fill="rgba(245,239,228,0.7)"/>
+        <animateTransform attributeName="transform" type="rotate" from="360 200 200" to="0 200 200" dur="50s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <circle cx="200" cy="200" r="72" fill="none" stroke="rgba(255,46,46,0.55)" stroke-width="1" stroke-dasharray="6 4"/>
+        <circle cx="200" cy="272" r="2.5" fill="#ff2e2e"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="95s" repeatCount="indefinite"/>
+      </g>
+      <text x="200" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="rgba(245,239,228,0.55)" letter-spacing="2.5">[ EST. 2019 ]</text>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="section-head">
       <div class="head-meta">
@@ -603,25 +699,25 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <li class="proc-step fade-up">
         <div class="ps-num">ЭТАП 01</div>
         <div class="ps-ru">Слушаем</div>
-        <div class="ps-title">ИЗУЧАЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-title" data-cursor="hover"><span data-scramble>ИЗУЧАЕМ</span><span class="pt-dot">.</span></div>
         <div class="ps-desc">Мы садимся с вами, задаём неудобные вопросы, изучаем конкурентов и выявляем настоящую задачу, которую стоит решать.</div>
       </li>
       <li class="proc-step fade-up">
         <div class="ps-num">ЭТАП 02</div>
         <div class="ps-ru">Понимаем</div>
-        <div class="ps-title">ОПРЕДЕЛЯЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-title" data-cursor="hover"><span data-scramble>ОПРЕДЕЛЯЕМ</span><span class="pt-dot">.</span></div>
         <div class="ps-desc">Стратегия, объём, карта сайта, бренд-столпы, метрики успеха. К концу этой фазы вы видите проект до того, как он построен.</div>
       </li>
       <li class="proc-step fade-up">
         <div class="ps-num">ЭТАП 03</div>
         <div class="ps-ru">Воплощаем</div>
-        <div class="ps-title">СОЗДАЁМ<span class="pt-dot">.</span></div>
+        <div class="ps-title" data-cursor="hover"><span data-scramble>СОЗДАЁМ</span><span class="pt-dot">.</span></div>
         <div class="ps-desc">Мы выбираем смелое направление. Каркасы, прототипы, исследования движения — отшлифованные до тех пор, пока работа не станет неузнаваемой среди других.</div>
       </li>
       <li class="proc-step fade-up">
         <div class="ps-num">ЭТАП 04</div>
         <div class="ps-ru">Запускаем</div>
-        <div class="ps-title">ВНЕДРЯЕМ<span class="pt-dot">.</span></div>
+        <div class="ps-title" data-cursor="hover"><span data-scramble>ВНЕДРЯЕМ</span><span class="pt-dot">.</span></div>
         <div class="ps-desc">Производственная инженерия. Запускаем. Измеряем. Итерируем. Затем продолжаем ранжироваться, конвертировать и расти вместе с вами.</div>
       </li>
     </ol>
@@ -684,25 +780,25 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
     <div class="work-list">
       <a href="#" class="work-row" data-cursor="hover" data-thumb="0" data-grad="linear-gradient(135deg,#1a1a1a 0%,#2a1414 50%,#ff2e2e 130%)" data-kind="Mobile App · Brand" data-title="Watch Vault App">
         <div class="work-num">01</div>
-        <div class="work-title">WATCH VAULT</div>
+        <div class="work-title" data-scramble>WATCH VAULT</div>
         <div class="work-tags"><span class="work-tag">iOS</span><span class="work-tag">Android</span><span class="work-tag">Бренд</span><span class="work-tag">Моушн</span></div>
         <div class="work-meta"><span class="work-kind">Mobile App · Brand</span><span class="work-arrow">↗ 2024</span></div>
       </a>
       <a href="#" class="work-row" data-cursor="hover" data-thumb="1" data-grad="linear-gradient(160deg,#0e0e0e 0%,#1d1d1d 60%,#3a0606 100%)" data-kind="Enterprise Platform" data-title="BRS Analytics">
         <div class="work-num">02</div>
-        <div class="work-title">BRS</div>
+        <div class="work-title" data-scramble>BRS</div>
         <div class="work-tags"><span class="work-tag">SaaS</span><span class="work-tag">Аналитика</span><span class="work-tag">Веб-приложение</span></div>
         <div class="work-meta"><span class="work-kind">Enterprise Platform</span><span class="work-arrow">↗ 2024</span></div>
       </a>
       <a href="#" class="work-row" data-cursor="hover" data-thumb="2" data-grad="linear-gradient(135deg,#131313 0%,#1f1f1f 40%,#ff2e2e 200%)" data-kind="Real-Time SaaS" data-title="Telecom Car">
         <div class="work-num">03</div>
-        <div class="work-title">TELECOM CAR</div>
+        <div class="work-title" data-scramble>TELECOM CAR</div>
         <div class="work-tags"><span class="work-tag">Real-time</span><span class="work-tag">Логистика</span><span class="work-tag">Дашборд</span></div>
         <div class="work-meta"><span class="work-kind">Real-Time SaaS</span><span class="work-arrow">↗ 2023</span></div>
       </a>
       <a href="#" class="work-row" data-cursor="hover" data-thumb="3" data-grad="linear-gradient(120deg,#0d0d0d 0%,#181818 50%,#2a0606 100%)" data-kind="Brand · Web" data-title="GECO Innovations">
         <div class="work-num">04</div>
-        <div class="work-title">GECO INNOVATIONS</div>
+        <div class="work-title" data-scramble>GECO INNOVATIONS</div>
         <div class="work-tags"><span class="work-tag">Архитектура</span><span class="work-tag">Бренд</span><span class="work-tag">Веб</span></div>
         <div class="work-meta"><span class="work-kind">Brand · Web</span><span class="work-arrow">↗ 2023</span></div>
       </a>
@@ -725,6 +821,11 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 
 <!-- ─────── QUOTE ─────── -->
 <section id="quote" class="section">
+  <div class="quote-deco" aria-hidden="true">
+    <svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg">
+      <text x="50" y="500" font-size="600">«</text>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="quote-grid">
       <div class="q-meta">
@@ -758,7 +859,7 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="faq-item open">
         <button class="faq-q" data-cursor="hover">
           <span class="faq-q-num">01</span>
-          <span class="faq-q-text">Сколько по времени занимает проект?</span>
+          <span class="faq-q-text" data-scramble>Сколько по времени занимает проект?</span>
           <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Бренд-идентичность — 3–5 недель. Маркетинговый сайт — 5–8 недель. Полная разработка продукта — 10–16 недель. Мы работаем быстро, но никогда в ущерб качеству.</div></div></div>
@@ -766,7 +867,7 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="faq-item">
         <button class="faq-q" data-cursor="hover">
           <span class="faq-q-num">02</span>
-          <span class="faq-q-text">Работаете ли с клиентами за пределами Узбекистана?</span>
+          <span class="faq-q-text" data-scramble>Работаете ли с клиентами за пределами Узбекистана?</span>
           <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Да. Мы запускали проекты для клиентов из СНГ, MENA и Европы. Работа async-first с чётко спланированными еженедельными встречами.</div></div></div>
@@ -774,7 +875,7 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="faq-item">
         <button class="faq-q" data-cursor="hover">
           <span class="faq-q-num">03</span>
-          <span class="faq-q-text">Сколько стоит проект?</span>
+          <span class="faq-q-text" data-scramble>Сколько стоит проект?</span>
           <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Лендинги стартуют от $8K и могут масштабироваться до шестизначных сумм для полноценной разработки продукта. Мы дадим вам прозрачную смету после 30-минутного созвона.</div></div></div>
@@ -782,7 +883,7 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="faq-item">
         <button class="faq-q" data-cursor="hover">
           <span class="faq-q-num">04</span>
-          <span class="faq-q-text">Поможете ли после запуска?</span>
+          <span class="faq-q-text" data-scramble>Поможете ли после запуска?</span>
           <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Всегда. Мы предлагаем месячные ретейнеры на дизайн, рост и инженерию — большинство наших клиентов остаются с нами годами.</div></div></div>
@@ -790,7 +891,7 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="faq-item">
         <button class="faq-q" data-cursor="hover">
           <span class="faq-q-num">05</span>
-          <span class="faq-q-text">Можете работать с нашей внутренней командой?</span>
+          <span class="faq-q-text" data-scramble>Можете работать с нашей внутренней командой?</span>
           <svg class="faq-q-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-a-wrap"><div class="faq-a-inner"><div class="faq-a">Абсолютно. Мы чисто встраиваемся в внутренние команды продукта, маркетинга и инженерии — передавая документированные системы, а не «чёрные ящики».</div></div></div>
@@ -802,6 +903,21 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
 <!-- ─────── CTA ─────── -->
 <section id="cta" class="section">
   <div class="cta-splash"></div>
+  <div class="cta-badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="badge-circle" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
+      </defs>
+      <g class="badge-rot">
+        <text class="badge-text" font-size="10" letter-spacing="2.5">
+          <textPath href="#badge-circle" startOffset="0">ДОСТУПНЫ ДЛЯ ПРОЕКТОВ • AVAILABLE FOR WORK • </textPath>
+        </text>
+      </g>
+      <circle class="badge-center-bg" cx="100" cy="100" r="42"/>
+      <text class="badge-center-text" x="100" y="98" text-anchor="middle" font-size="20">START</text>
+      <text class="badge-center-text" x="100" y="116" text-anchor="middle" font-size="11" letter-spacing="2">2026 →</text>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="label">[ 08 / Контакт ]</div>
     <div class="num-marker" style="margin-top:8px">— ДОБРО ПОЖАЛОВАТЬ</div>
@@ -815,11 +931,11 @@ footer{padding:80px 0 40px;position:relative;border-top:1px solid var(--hairline
       <div class="cta-col cta-col-1">
         <div class="cta-block">
           <div class="cta-l">НАПИШИТЕ НАМ</div>
-          <a href="mailto:info@madetec.uz" class="cta-link" data-cursor="hover" id="email-link">info@madetec.uz</a>
+          <a href="mailto:info@madetec.uz" class="cta-link kinetic-mag" data-cursor="hover" id="email-link">info@madetec.uz</a>
         </div>
         <div class="cta-block">
           <div class="cta-l">ПОЗВОНИТЕ</div>
-          <a href="tel:+998977476044" class="cta-link" data-cursor="hover" id="phone-link">+998 97 747 60 44</a>
+          <a href="tel:+998977476044" class="cta-link kinetic-mag" data-cursor="hover" id="phone-link">+998 97 747 60 44</a>
         </div>
       </div>
       <div class="cta-col cta-col-2">
@@ -1210,6 +1326,33 @@ setTimeout(function(){
       scrollTrigger:{trigger:'.cta-grid', start:'top 85%'}
     });
 
+    // Manifesto deco scale-in on scroll
+    const mDeco = document.querySelector('.manifesto-deco');
+    if(mDeco){
+      gsap.fromTo(mDeco, {opacity:0, scale:0.6}, {
+        opacity:0.6, scale:1, duration:1.4, ease:'power3.out',
+        scrollTrigger:{trigger:'#manifesto', start:'top 70%'}
+      });
+    }
+
+    // Quote deco scale-in
+    const qDeco = document.querySelector('.quote-deco');
+    if(qDeco){
+      gsap.fromTo(qDeco, {opacity:0, scale:0.7, rotation:-15}, {
+        opacity:0.55, scale:1, rotation:0, duration:1.6, ease:'power3.out',
+        scrollTrigger:{trigger:'#quote', start:'top 75%'}
+      });
+    }
+
+    // CTA badge scale-in with bounce
+    const ctaBadge = document.querySelector('.cta-badge');
+    if(ctaBadge){
+      gsap.fromTo(ctaBadge, {opacity:0, scale:0.4}, {
+        opacity:1, scale:1, duration:1.2, ease:'back.out(1.6)',
+        scrollTrigger:{trigger:ctaBadge, start:'top 90%'}
+      });
+    }
+
     // PERF: removed hero-canvas parallax scrub (was forcing repaints on scroll)
     // PERF: replaced footer text-stroke scrub with one-shot onEnter (text-stroke
     //       changes invalidate text caches — bad to scrub continuously)
@@ -1226,17 +1369,109 @@ setTimeout(function(){
     });
   }
 
-  // ─── 12. Wrap email link characters for kinetic effect ─
-  function wrapKinetic(el){
-    if(!el) return;
-    const text = el.textContent;
-    el.innerHTML = '';
-    for(const c of text){
-      const s = document.createElement('span');
-      s.className = 'ch';
-      s.textContent = c === ' ' ? '\u00A0' : c;
-      el.appendChild(s);
-    }
+  // ─── 12. Letter scramble effect on hover ──────────────
+  function initScramble(){
+    const chars = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%&*?!░▒▓';
+    document.querySelectorAll('[data-scramble]').forEach(el => {
+      const original = el.textContent;
+      let active = false;
+      let raf = null;
+      el.addEventListener('mouseenter', () => {
+        if(active) return;
+        active = true;
+        const len = original.length;
+        let frame = 0;
+        const totalFrames = 18;
+        function tick(){
+          if(frame >= totalFrames){
+            el.textContent = original;
+            active = false;
+            raf = null;
+            return;
+          }
+          const reveal = Math.floor((frame / totalFrames) * len);
+          let result = '';
+          for(let i = 0; i < len; i++){
+            const ch = original[i];
+            if(i < reveal || ch === ' ' || ch === '@' || ch === '.' || ch === '-' || ch === '+'){
+              result += ch;
+            } else {
+              result += chars[Math.floor(Math.random() * chars.length)];
+            }
+          }
+          el.textContent = result;
+          frame++;
+          raf = requestAnimationFrame(tick);
+        }
+        tick();
+      });
+    });
+  }
+
+  // ─── 13. Magnetic characters (email & phone links) ────
+  function initMagneticChars(){
+    document.querySelectorAll('.kinetic-mag').forEach(el => {
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      const chars = [];
+      for(const c of text){
+        const span = document.createElement('span');
+        span.textContent = c === ' ' ? '\u00A0' : c;
+        span.className = 'mag-char';
+        el.appendChild(span);
+        chars.push(span);
+      }
+      let rects = null;
+      let mx = 0, my = 0;
+      let pending = false;
+      let inside = false;
+
+      function cacheRects(){
+        rects = chars.map(ch => {
+          const r = ch.getBoundingClientRect();
+          return {cx: r.left + r.width/2, cy: r.top + r.height/2};
+        });
+      }
+      function update(){
+        if(!rects) return;
+        chars.forEach((ch, i) => {
+          const r = rects[i];
+          if(!r) return;
+          const dx = mx - r.cx;
+          const dy = my - r.cy;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          const maxDist = 90;
+          if(dist < maxDist){
+            const force = (1 - dist / maxDist) * 14;
+            const angle = Math.atan2(dy, dx);
+            ch.style.transform = `translate3d(${(Math.cos(angle) * force).toFixed(2)}px,${(Math.sin(angle) * force).toFixed(2)}px,0)`;
+          } else {
+            ch.style.transform = '';
+          }
+        });
+      }
+
+      el.addEventListener('mouseenter', () => {
+        cacheRects();
+        inside = true;
+      });
+      el.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        if(!pending && inside){
+          pending = true;
+          requestAnimationFrame(() => {
+            update();
+            pending = false;
+          });
+        }
+      });
+      el.addEventListener('mouseleave', () => {
+        inside = false;
+        chars.forEach(ch => ch.style.transform = '');
+      });
+      // Invalidate cached rects on resize (scroll-while-hovered is rare)
+      window.addEventListener('resize', () => { rects = null; if(inside) cacheRects(); });
+    });
   }
 
   // ─── 13. Three.js Hero scene (perf-tuned) ─────────────
@@ -1716,8 +1951,8 @@ setTimeout(function(){
     initNav();
     initSmoothScroll();
     initWorkThumb();
-    wrapKinetic(document.getElementById('email-link'));
-    wrapKinetic(document.getElementById('phone-link'));
+    initScramble();
+    initMagneticChars();
     initHero3D();
     initPlayground();
     initScrollAnimations();
